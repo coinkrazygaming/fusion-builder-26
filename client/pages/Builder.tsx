@@ -1,22 +1,4 @@
 import { useState } from 'react';
-import { 
-  Menu, 
-  X, 
-  Code2, 
-  Palette, 
-  Settings, 
-  Save, 
-  Download,
-  MessageSquare,
-  Eye,
-  Maximize2
-} from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import BuilderSidebar from '@/components/builder/Sidebar';
-import BuilderCanvas from '@/components/builder/Canvas';
-import BuilderProperties from '@/components/builder/Properties';
-import BuilderCopilot from '@/components/builder/Copilot';
 
 export default function Builder() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
