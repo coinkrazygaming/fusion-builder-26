@@ -37,11 +37,18 @@ export default function Builder() {
     },
   ]);
   const [selectedId, setSelectedId] = useState<string | null>("1");
-  const [copilotMessages, setCopilotMessages] = useState<{ role: string; text: string }[]>([
-    { role: "assistant", text: "Hello! I'm your AI Copilot. I can help you build this app. Ask me to add components, change colors, or anything else!" },
+  const [copilotMessages, setCopilotMessages] = useState<
+    { role: string; text: string }[]
+  >([
+    {
+      role: "assistant",
+      text: "Hello! I'm your AI Copilot. I can help you build this app. Ask me to add components, change colors, or anything else!",
+    },
   ]);
   const [copilotInput, setCopilotInput] = useState("");
-  const [breakpoint, setBreakpoint] = useState<"mobile" | "tablet" | "desktop">("desktop");
+  const [breakpoint, setBreakpoint] = useState<"mobile" | "tablet" | "desktop">(
+    "desktop",
+  );
 
   const selectedElement = canvas.find((el) => el.id === selectedId);
 
@@ -87,18 +94,17 @@ export default function Builder() {
   };
 
   const updateElement = (id: string, updates: Partial<CanvasElement>) => {
-    setCanvas(
-      canvas.map((el) =>
-        el.id === id ? { ...el, ...updates } : el
-      )
-    );
+    setCanvas(canvas.map((el) => (el.id === id ? { ...el, ...updates } : el)));
   };
 
   const sendCopilotMessage = () => {
     if (!copilotInput.trim()) return;
 
     const userMessage = copilotInput;
-    setCopilotMessages((prev) => [...prev, { role: "user", text: userMessage }]);
+    setCopilotMessages((prev) => [
+      ...prev,
+      { role: "user", text: userMessage },
+    ]);
 
     // Simple AI responses based on keywords
     let aiResponse = "I'll help with that! This feature is being developed.";
@@ -115,7 +121,12 @@ export default function Builder() {
     } else if (userMessage.toLowerCase().includes("dark mode")) {
       aiResponse = "I'll add dark mode styling to your app!";
       if (selectedElement) {
-        updateElement(selectedId!, { properties: { ...selectedElement.properties, backgroundColor: "#1f2937" } });
+        updateElement(selectedId!, {
+          properties: {
+            ...selectedElement.properties,
+            backgroundColor: "#1f2937",
+          },
+        });
       }
     } else if (userMessage.toLowerCase().includes("delete")) {
       aiResponse = "I'll remove the selected element.";
@@ -125,14 +136,22 @@ export default function Builder() {
     } else if (userMessage.toLowerCase().includes("color")) {
       aiResponse = "I'll change the element color to blue!";
       if (selectedElement) {
-        updateElement(selectedId!, { properties: { ...selectedElement.properties, backgroundColor: "#3b82f6" } });
+        updateElement(selectedId!, {
+          properties: {
+            ...selectedElement.properties,
+            backgroundColor: "#3b82f6",
+          },
+        });
       }
     } else {
       aiResponse = `Got it! I understand you want to: "${userMessage}". Keep building! 🚀`;
     }
 
     setTimeout(() => {
-      setCopilotMessages((prev) => [...prev, { role: "assistant", text: aiResponse }]);
+      setCopilotMessages((prev) => [
+        ...prev,
+        { role: "assistant", text: aiResponse },
+      ]);
     }, 500);
 
     setCopilotInput("");
@@ -200,11 +219,21 @@ export default function Builder() {
         );
       case "container":
         return (
-          <div style={{ ...baseStyle, minHeight: "200px", flexDirection: "column" }} onClick={handleClick}>
+          <div
+            style={{
+              ...baseStyle,
+              minHeight: "200px",
+              flexDirection: "column",
+            }}
+            onClick={handleClick}
+          >
             {canvas
               .filter((el) => element.children?.includes(el.id))
               .map((child) => (
-                <div key={child.id} style={{ marginBottom: "1rem", width: "100%" }}>
+                <div
+                  key={child.id}
+                  style={{ marginBottom: "1rem", width: "100%" }}
+                >
                   {renderCanvasElement(child)}
                 </div>
               ))}
@@ -240,23 +269,38 @@ export default function Builder() {
           </div>
         );
       default:
-        return <div style={baseStyle} onClick={handleClick}>{element.label}</div>;
+        return (
+          <div style={baseStyle} onClick={handleClick}>
+            {element.label}
+          </div>
+        );
     }
   };
 
   return (
-    <div style={{ height: "100vh", background: "#f9fafb", display: "flex", flexDirection: "column" }}>
-      {/* Top Bar */}
-      <div style={{
-        padding: "1rem",
-        borderBottom: "1px solid #e5e7eb",
-        background: "#fff",
+    <div
+      style={{
+        height: "100vh",
+        background: "#f9fafb",
         display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-      }}>
+        flexDirection: "column",
+      }}
+    >
+      {/* Top Bar */}
+      <div
+        style={{
+          padding: "1rem",
+          borderBottom: "1px solid #e5e7eb",
+          background: "#fff",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+        }}
+      >
         <div style={{ display: "flex", gap: "1rem", alignItems: "center" }}>
-          <h2 style={{ margin: 0, fontSize: "1.125rem", fontWeight: "600" }}>Visual Editor</h2>
+          <h2 style={{ margin: 0, fontSize: "1.125rem", fontWeight: "600" }}>
+            Visual Editor
+          </h2>
           <input
             type="text"
             placeholder="Project name..."
@@ -332,17 +376,29 @@ export default function Builder() {
       {/* Main Editor */}
       <div style={{ display: "flex", flex: 1, overflow: "hidden" }}>
         {/* Left Sidebar - Components */}
-        <div style={{
-          width: "250px",
-          borderRight: "1px solid #e5e7eb",
-          background: "#fff",
-          overflow: "y-auto",
-          padding: "1rem",
-        }}>
-          <h3 style={{ margin: "0 0 1rem 0", fontSize: "0.875rem", fontWeight: "600", textTransform: "uppercase", color: "#999" }}>
+        <div
+          style={{
+            width: "250px",
+            borderRight: "1px solid #e5e7eb",
+            background: "#fff",
+            overflow: "y-auto",
+            padding: "1rem",
+          }}
+        >
+          <h3
+            style={{
+              margin: "0 0 1rem 0",
+              fontSize: "0.875rem",
+              fontWeight: "600",
+              textTransform: "uppercase",
+              color: "#999",
+            }}
+          >
             Components
           </h3>
-          <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+          <div
+            style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}
+          >
             {COMPONENTS.map((comp) => (
               <button
                 key={comp.id}
@@ -358,12 +414,16 @@ export default function Builder() {
                   transition: "all 0.2s",
                 }}
                 onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLButtonElement).style.borderColor = "#7c3aed";
-                  (e.currentTarget as HTMLButtonElement).style.background = "rgba(124, 58, 237, 0.05)";
+                  (e.currentTarget as HTMLButtonElement).style.borderColor =
+                    "#7c3aed";
+                  (e.currentTarget as HTMLButtonElement).style.background =
+                    "rgba(124, 58, 237, 0.05)";
                 }}
                 onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLButtonElement).style.borderColor = "#e5e7eb";
-                  (e.currentTarget as HTMLButtonElement).style.background = "#fff";
+                  (e.currentTarget as HTMLButtonElement).style.borderColor =
+                    "#e5e7eb";
+                  (e.currentTarget as HTMLButtonElement).style.background =
+                    "#fff";
                 }}
               >
                 {comp.icon} {comp.name}
@@ -371,10 +431,20 @@ export default function Builder() {
             ))}
           </div>
 
-          <h3 style={{ margin: "1.5rem 0 1rem 0", fontSize: "0.875rem", fontWeight: "600", textTransform: "uppercase", color: "#999" }}>
+          <h3
+            style={{
+              margin: "1.5rem 0 1rem 0",
+              fontSize: "0.875rem",
+              fontWeight: "600",
+              textTransform: "uppercase",
+              color: "#999",
+            }}
+          >
             Elements on Canvas
           </h3>
-          <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+          <div
+            style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}
+          >
             {canvas.map((el) => (
               <div
                 key={el.id}
@@ -410,7 +480,12 @@ export default function Builder() {
         >
           <div
             style={{
-              width: breakpoint === "mobile" ? "375px" : breakpoint === "tablet" ? "768px" : "100%",
+              width:
+                breakpoint === "mobile"
+                  ? "375px"
+                  : breakpoint === "tablet"
+                    ? "768px"
+                    : "100%",
               maxWidth: breakpoint === "desktop" ? "1200px" : undefined,
               background: "#fff",
               borderRadius: "0.5rem",
@@ -429,28 +504,61 @@ export default function Builder() {
         </div>
 
         {/* Right Panel - Properties & Copilot */}
-        <div style={{
-          width: "320px",
-          borderLeft: "1px solid #e5e7eb",
-          background: "#fff",
-          display: "flex",
-          flexDirection: "column",
-          overflow: "hidden",
-        }}>
+        <div
+          style={{
+            width: "320px",
+            borderLeft: "1px solid #e5e7eb",
+            background: "#fff",
+            display: "flex",
+            flexDirection: "column",
+            overflow: "hidden",
+          }}
+        >
           {selectedElement && (
-            <div style={{ flex: 1, borderBottom: "1px solid #e5e7eb", overflow: "y-auto", padding: "1rem" }}>
-              <h3 style={{ margin: "0 0 1rem 0", fontSize: "0.875rem", fontWeight: "600", textTransform: "uppercase", color: "#999" }}>
+            <div
+              style={{
+                flex: 1,
+                borderBottom: "1px solid #e5e7eb",
+                overflow: "y-auto",
+                padding: "1rem",
+              }}
+            >
+              <h3
+                style={{
+                  margin: "0 0 1rem 0",
+                  fontSize: "0.875rem",
+                  fontWeight: "600",
+                  textTransform: "uppercase",
+                  color: "#999",
+                }}
+              >
                 Properties
               </h3>
-              <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "1rem",
+                }}
+              >
                 <div>
-                  <label style={{ display: "block", fontSize: "0.75rem", fontWeight: "600", marginBottom: "0.25rem", color: "#666" }}>
+                  <label
+                    style={{
+                      display: "block",
+                      fontSize: "0.75rem",
+                      fontWeight: "600",
+                      marginBottom: "0.25rem",
+                      color: "#666",
+                    }}
+                  >
                     Label
                   </label>
                   <input
                     type="text"
                     value={selectedElement.label}
-                    onChange={(e) => updateElement(selectedId!, { label: e.target.value })}
+                    onChange={(e) =>
+                      updateElement(selectedId!, { label: e.target.value })
+                    }
                     style={{
                       width: "100%",
                       padding: "0.5rem",
@@ -464,14 +572,25 @@ export default function Builder() {
 
                 {selectedElement.type === "text" && (
                   <div>
-                    <label style={{ display: "block", fontSize: "0.75rem", fontWeight: "600", marginBottom: "0.25rem", color: "#666" }}>
+                    <label
+                      style={{
+                        display: "block",
+                        fontSize: "0.75rem",
+                        fontWeight: "600",
+                        marginBottom: "0.25rem",
+                        color: "#666",
+                      }}
+                    >
                       Text Content
                     </label>
                     <textarea
                       value={selectedElement.properties.text || ""}
                       onChange={(e) =>
                         updateElement(selectedId!, {
-                          properties: { ...selectedElement.properties, text: e.target.value },
+                          properties: {
+                            ...selectedElement.properties,
+                            text: e.target.value,
+                          },
                         })
                       }
                       style={{
@@ -490,7 +609,15 @@ export default function Builder() {
                 )}
 
                 <div>
-                  <label style={{ display: "block", fontSize: "0.75rem", fontWeight: "600", marginBottom: "0.25rem", color: "#666" }}>
+                  <label
+                    style={{
+                      display: "block",
+                      fontSize: "0.75rem",
+                      fontWeight: "600",
+                      marginBottom: "0.25rem",
+                      color: "#666",
+                    }}
+                  >
                     Font Size
                   </label>
                   <input
@@ -498,7 +625,10 @@ export default function Builder() {
                     value={selectedElement.properties.fontSize || "1rem"}
                     onChange={(e) =>
                       updateElement(selectedId!, {
-                        properties: { ...selectedElement.properties, fontSize: e.target.value },
+                        properties: {
+                          ...selectedElement.properties,
+                          fontSize: e.target.value,
+                        },
                       })
                     }
                     style={{
@@ -513,15 +643,28 @@ export default function Builder() {
                 </div>
 
                 <div>
-                  <label style={{ display: "block", fontSize: "0.75rem", fontWeight: "600", marginBottom: "0.25rem", color: "#666" }}>
+                  <label
+                    style={{
+                      display: "block",
+                      fontSize: "0.75rem",
+                      fontWeight: "600",
+                      marginBottom: "0.25rem",
+                      color: "#666",
+                    }}
+                  >
                     Background Color
                   </label>
                   <input
                     type="color"
-                    value={selectedElement.properties.backgroundColor || "#ffffff"}
+                    value={
+                      selectedElement.properties.backgroundColor || "#ffffff"
+                    }
                     onChange={(e) =>
                       updateElement(selectedId!, {
-                        properties: { ...selectedElement.properties, backgroundColor: e.target.value },
+                        properties: {
+                          ...selectedElement.properties,
+                          backgroundColor: e.target.value,
+                        },
                       })
                     }
                     style={{
@@ -535,7 +678,15 @@ export default function Builder() {
                 </div>
 
                 <div>
-                  <label style={{ display: "block", fontSize: "0.75rem", fontWeight: "600", marginBottom: "0.25rem", color: "#666" }}>
+                  <label
+                    style={{
+                      display: "block",
+                      fontSize: "0.75rem",
+                      fontWeight: "600",
+                      marginBottom: "0.25rem",
+                      color: "#666",
+                    }}
+                  >
                     Padding
                   </label>
                   <input
@@ -543,7 +694,10 @@ export default function Builder() {
                     value={selectedElement.properties.padding || "1rem"}
                     onChange={(e) =>
                       updateElement(selectedId!, {
-                        properties: { ...selectedElement.properties, padding: e.target.value },
+                        properties: {
+                          ...selectedElement.properties,
+                          padding: e.target.value,
+                        },
                       })
                     }
                     style={{
@@ -581,11 +735,31 @@ export default function Builder() {
           )}
 
           {/* Copilot */}
-          <div style={{ flex: 1, display: "flex", flexDirection: "column", overflow: "hidden" }}>
+          <div
+            style={{
+              flex: 1,
+              display: "flex",
+              flexDirection: "column",
+              overflow: "hidden",
+            }}
+          >
             <div style={{ padding: "1rem", borderBottom: "1px solid #e5e7eb" }}>
-              <h3 style={{ margin: 0, fontSize: "0.875rem", fontWeight: "600" }}>💬 AI Copilot</h3>
+              <h3
+                style={{ margin: 0, fontSize: "0.875rem", fontWeight: "600" }}
+              >
+                💬 AI Copilot
+              </h3>
             </div>
-            <div style={{ flex: 1, overflow: "y-auto", padding: "1rem", display: "flex", flexDirection: "column", gap: "1rem" }}>
+            <div
+              style={{
+                flex: 1,
+                overflow: "y-auto",
+                padding: "1rem",
+                display: "flex",
+                flexDirection: "column",
+                gap: "1rem",
+              }}
+            >
               {copilotMessages.map((msg, idx) => (
                 <div
                   key={idx}
@@ -604,7 +778,14 @@ export default function Builder() {
                 </div>
               ))}
             </div>
-            <div style={{ padding: "1rem", borderTop: "1px solid #e5e7eb", display: "flex", gap: "0.5rem" }}>
+            <div
+              style={{
+                padding: "1rem",
+                borderTop: "1px solid #e5e7eb",
+                display: "flex",
+                gap: "0.5rem",
+              }}
+            >
               <input
                 type="text"
                 value={copilotInput}

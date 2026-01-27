@@ -40,8 +40,12 @@ export default function Dashboard() {
           id: "1",
           name: "SaaS Dashboard",
           description: "Analytics dashboard with auth and billing integration",
-          created: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toLocaleDateString(),
-          updated: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toLocaleDateString(),
+          created: new Date(
+            Date.now() - 10 * 24 * 60 * 60 * 1000,
+          ).toLocaleDateString(),
+          updated: new Date(
+            Date.now() - 2 * 24 * 60 * 60 * 1000,
+          ).toLocaleDateString(),
           status: "published",
           color: COLORS[0],
         },
@@ -49,8 +53,12 @@ export default function Dashboard() {
           id: "2",
           name: "E-commerce Store",
           description: "Full-featured online store with Stripe checkout",
-          created: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000).toLocaleDateString(),
-          updated: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toLocaleDateString(),
+          created: new Date(
+            Date.now() - 15 * 24 * 60 * 60 * 1000,
+          ).toLocaleDateString(),
+          updated: new Date(
+            Date.now() - 1 * 24 * 60 * 60 * 1000,
+          ).toLocaleDateString(),
           status: "published",
           color: COLORS[1],
         },
@@ -58,7 +66,9 @@ export default function Dashboard() {
           id: "3",
           name: "Blog Platform",
           description: "Modern blogging platform with CMS capabilities",
-          created: new Date(Date.now() - 20 * 24 * 60 * 60 * 1000).toLocaleDateString(),
+          created: new Date(
+            Date.now() - 20 * 24 * 60 * 60 * 1000,
+          ).toLocaleDateString(),
           updated: new Date().toLocaleDateString(),
           status: "draft",
           color: COLORS[2],
@@ -100,7 +110,9 @@ export default function Dashboard() {
 
   const updateProjectStatus = (id: string, status: "draft" | "published") => {
     const updated = projects.map((p) =>
-      p.id === id ? { ...p, status, updated: new Date().toLocaleDateString() } : p
+      p.id === id
+        ? { ...p, status, updated: new Date().toLocaleDateString() }
+        : p,
     );
     saveProjects(updated);
   };
@@ -108,11 +120,13 @@ export default function Dashboard() {
   const filteredProjects = projects.filter(
     (p) =>
       p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.description.toLowerCase().includes(searchQuery.toLowerCase())
+      p.description.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
   return (
-    <div style={{ minHeight: "100vh", background: "#f9fafb", color: "#1f2937" }}>
+    <div
+      style={{ minHeight: "100vh", background: "#f9fafb", color: "#1f2937" }}
+    >
       {/* Header */}
       <header
         style={{
@@ -124,8 +138,18 @@ export default function Dashboard() {
           zIndex: 40,
         }}
       >
-        <div style={{ maxWidth: "1280px", margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+        <div
+          style={{
+            maxWidth: "1280px",
+            margin: "0 auto",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
+          <div
+            style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}
+          >
             <div
               style={{
                 width: "2rem",
@@ -145,7 +169,14 @@ export default function Dashboard() {
             <h1 style={{ fontSize: "1.5rem", fontWeight: "bold" }}>Fusion</h1>
           </div>
           <div style={{ display: "flex", gap: "1rem", alignItems: "center" }}>
-            <a href="/" style={{ textDecoration: "none", color: "#666", fontSize: "0.875rem" }}>
+            <a
+              href="/"
+              style={{
+                textDecoration: "none",
+                color: "#666",
+                fontSize: "0.875rem",
+              }}
+            >
               Home
             </a>
             <button
@@ -168,10 +199,22 @@ export default function Dashboard() {
       </header>
 
       {/* Main Content */}
-      <main style={{ maxWidth: "1280px", margin: "0 auto", padding: "2rem 1.5rem" }}>
+      <main
+        style={{ maxWidth: "1280px", margin: "0 auto", padding: "2rem 1.5rem" }}
+      >
         <div style={{ marginBottom: "2rem" }}>
-          <h2 style={{ fontSize: "2rem", fontWeight: "bold", marginBottom: "0.5rem" }}>Projects</h2>
-          <p style={{ color: "#666" }}>Manage and create your AI-powered applications</p>
+          <h2
+            style={{
+              fontSize: "2rem",
+              fontWeight: "bold",
+              marginBottom: "0.5rem",
+            }}
+          >
+            Projects
+          </h2>
+          <p style={{ color: "#666" }}>
+            Manage and create your AI-powered applications
+          </p>
         </div>
 
         {/* New Project Modal */}
@@ -201,11 +244,23 @@ export default function Dashboard() {
               }}
               onClick={(e) => e.stopPropagation()}
             >
-              <h3 style={{ fontSize: "1.25rem", fontWeight: "bold", marginBottom: "1.5rem" }}>
+              <h3
+                style={{
+                  fontSize: "1.25rem",
+                  fontWeight: "bold",
+                  marginBottom: "1.5rem",
+                }}
+              >
                 Create New Project
               </h3>
               <div style={{ marginBottom: "1.5rem" }}>
-                <label style={{ display: "block", marginBottom: "0.5rem", fontWeight: "500" }}>
+                <label
+                  style={{
+                    display: "block",
+                    marginBottom: "0.5rem",
+                    fontWeight: "500",
+                  }}
+                >
                   Project Name
                 </label>
                 <input
@@ -227,7 +282,13 @@ export default function Dashboard() {
                 />
               </div>
               <div style={{ marginBottom: "1.5rem" }}>
-                <label style={{ display: "block", marginBottom: "0.5rem", fontWeight: "500" }}>
+                <label
+                  style={{
+                    display: "block",
+                    marginBottom: "0.5rem",
+                    fontWeight: "500",
+                  }}
+                >
                   Description (optional)
                 </label>
                 <textarea
@@ -247,7 +308,13 @@ export default function Dashboard() {
                   }}
                 />
               </div>
-              <div style={{ display: "flex", gap: "1rem", justifyContent: "flex-end" }}>
+              <div
+                style={{
+                  display: "flex",
+                  gap: "1rem",
+                  justifyContent: "flex-end",
+                }}
+              >
                 <button
                   onClick={() => setShowNewProject(false)}
                   style={{
@@ -282,7 +349,15 @@ export default function Dashboard() {
         )}
 
         {/* Toolbar */}
-        <div style={{ display: "flex", gap: "1rem", marginBottom: "2rem", flexWrap: "wrap", alignItems: "center" }}>
+        <div
+          style={{
+            display: "flex",
+            gap: "1rem",
+            marginBottom: "2rem",
+            flexWrap: "wrap",
+            alignItems: "center",
+          }}
+        >
           <div style={{ flex: 1, minWidth: "250px", position: "relative" }}>
             <input
               type="text"
@@ -298,7 +373,14 @@ export default function Dashboard() {
                 boxSizing: "border-box",
               }}
             />
-            <span style={{ position: "absolute", left: "0.75rem", top: "0.75rem", color: "#999" }}>
+            <span
+              style={{
+                position: "absolute",
+                left: "0.75rem",
+                top: "0.75rem",
+                color: "#999",
+              }}
+            >
               🔍
             </span>
           </div>
@@ -361,16 +443,26 @@ export default function Dashboard() {
               }}
               onMouseEnter={(e) => {
                 (e.currentTarget as HTMLElement).style.borderColor = "#7c3aed";
-                (e.currentTarget as HTMLElement).style.background = "rgba(124, 58, 237, 0.02)";
+                (e.currentTarget as HTMLElement).style.background =
+                  "rgba(124, 58, 237, 0.02)";
               }}
               onMouseLeave={(e) => {
                 (e.currentTarget as HTMLElement).style.borderColor = "#e5e7eb";
-                (e.currentTarget as HTMLElement).style.background = "transparent";
+                (e.currentTarget as HTMLElement).style.background =
+                  "transparent";
               }}
             >
               <div style={{ fontSize: "2rem", marginBottom: "1rem" }}>➕</div>
-              <h3 style={{ fontWeight: "600", fontSize: "1.125rem" }}>Create New Project</h3>
-              <p style={{ fontSize: "0.875rem", color: "#666", marginTop: "0.5rem" }}>
+              <h3 style={{ fontWeight: "600", fontSize: "1.125rem" }}>
+                Create New Project
+              </h3>
+              <p
+                style={{
+                  fontSize: "0.875rem",
+                  color: "#666",
+                  marginTop: "0.5rem",
+                }}
+              >
                 Start building your next app
               </p>
             </div>
@@ -395,28 +487,63 @@ export default function Dashboard() {
                     backgroundImage: `linear-gradient(135deg, rgb(${Math.random() * 200 + 50}, ${Math.random() * 200 + 50}, ${Math.random() * 200 + 50}), rgb(${Math.random() * 200 + 50}, ${Math.random() * 200 + 50}, ${Math.random() * 200 + 50}))`,
                   }}
                 />
-                <div style={{ padding: "1.5rem", flex: 1, display: "flex", flexDirection: "column" }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "start", marginBottom: "0.5rem" }}>
+                <div
+                  style={{
+                    padding: "1.5rem",
+                    flex: 1,
+                    display: "flex",
+                    flexDirection: "column",
+                  }}
+                >
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "start",
+                      marginBottom: "0.5rem",
+                    }}
+                  >
                     <div>
-                      <h3 style={{ fontWeight: "600", fontSize: "1.125rem", marginBottom: "0.25rem" }}>
+                      <h3
+                        style={{
+                          fontWeight: "600",
+                          fontSize: "1.125rem",
+                          marginBottom: "0.25rem",
+                        }}
+                      >
                         {project.name}
                       </h3>
-                      <p style={{ fontSize: "0.75rem", color: "#999" }}>{project.updated}</p>
+                      <p style={{ fontSize: "0.75rem", color: "#999" }}>
+                        {project.updated}
+                      </p>
                     </div>
                     <span
                       style={{
                         fontSize: "0.75rem",
                         padding: "0.25rem 0.75rem",
                         borderRadius: "9999px",
-                        background: project.status === "published" ? "rgba(34, 197, 94, 0.1)" : "rgba(234, 179, 8, 0.1)",
-                        color: project.status === "published" ? "#22c55e" : "#eab308",
+                        background:
+                          project.status === "published"
+                            ? "rgba(34, 197, 94, 0.1)"
+                            : "rgba(234, 179, 8, 0.1)",
+                        color:
+                          project.status === "published"
+                            ? "#22c55e"
+                            : "#eab308",
                         fontWeight: "500",
                       }}
                     >
                       {project.status}
                     </span>
                   </div>
-                  <p style={{ fontSize: "0.875rem", color: "#666", marginBottom: "1rem", flex: 1 }}>
+                  <p
+                    style={{
+                      fontSize: "0.875rem",
+                      color: "#666",
+                      marginBottom: "1rem",
+                      flex: 1,
+                    }}
+                  >
                     {project.description}
                   </p>
                   <div style={{ display: "flex", gap: "0.5rem" }}>
@@ -440,7 +567,8 @@ export default function Dashboard() {
                     </a>
                     <button
                       onClick={() => {
-                        const newStatus = project.status === "draft" ? "published" : "draft";
+                        const newStatus =
+                          project.status === "draft" ? "published" : "draft";
                         updateProjectStatus(project.id, newStatus);
                       }}
                       style={{
@@ -478,7 +606,9 @@ export default function Dashboard() {
 
         {/* List View */}
         {viewMode === "list" && (
-          <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+          <div
+            style={{ display: "flex", flexDirection: "column", gap: "1rem" }}
+          >
             {filteredProjects.map((project) => (
               <div
                 key={project.id}
@@ -494,20 +624,40 @@ export default function Dashboard() {
                 }}
               >
                 <div style={{ flex: 1 }}>
-                  <h3 style={{ fontWeight: "600", marginBottom: "0.25rem" }}>{project.name}</h3>
-                  <p style={{ fontSize: "0.875rem", color: "#666", marginBottom: "0.25rem" }}>
+                  <h3 style={{ fontWeight: "600", marginBottom: "0.25rem" }}>
+                    {project.name}
+                  </h3>
+                  <p
+                    style={{
+                      fontSize: "0.875rem",
+                      color: "#666",
+                      marginBottom: "0.25rem",
+                    }}
+                  >
                     {project.description}
                   </p>
-                  <p style={{ fontSize: "0.75rem", color: "#999" }}>Updated {project.updated}</p>
+                  <p style={{ fontSize: "0.75rem", color: "#999" }}>
+                    Updated {project.updated}
+                  </p>
                 </div>
-                <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    gap: "0.5rem",
+                    alignItems: "center",
+                  }}
+                >
                   <span
                     style={{
                       fontSize: "0.75rem",
                       padding: "0.25rem 0.75rem",
                       borderRadius: "9999px",
-                      background: project.status === "published" ? "rgba(34, 197, 94, 0.1)" : "rgba(234, 179, 8, 0.1)",
-                      color: project.status === "published" ? "#22c55e" : "#eab308",
+                      background:
+                        project.status === "published"
+                          ? "rgba(34, 197, 94, 0.1)"
+                          : "rgba(234, 179, 8, 0.1)",
+                      color:
+                        project.status === "published" ? "#22c55e" : "#eab308",
                       fontWeight: "500",
                     }}
                   >
@@ -531,7 +681,8 @@ export default function Dashboard() {
                   </a>
                   <button
                     onClick={() => {
-                      const newStatus = project.status === "draft" ? "published" : "draft";
+                      const newStatus =
+                        project.status === "draft" ? "published" : "draft";
                       updateProjectStatus(project.id, newStatus);
                     }}
                     style={{
@@ -568,11 +719,19 @@ export default function Dashboard() {
         {/* Empty State */}
         {filteredProjects.length === 0 && (
           <div style={{ textAlign: "center", padding: "3rem" }}>
-            <p style={{ fontSize: "1.125rem", fontWeight: "600", marginBottom: "1rem" }}>
+            <p
+              style={{
+                fontSize: "1.125rem",
+                fontWeight: "600",
+                marginBottom: "1rem",
+              }}
+            >
               No projects found
             </p>
             <p style={{ color: "#666", marginBottom: "2rem" }}>
-              {searchQuery ? "Try a different search" : "Get started by creating a new project"}
+              {searchQuery
+                ? "Try a different search"
+                : "Get started by creating a new project"}
             </p>
             {!searchQuery && (
               <button
