@@ -1,7 +1,12 @@
 import "./global.css";
 
 import { createRoot } from "react-dom/client";
-import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
 import Index from "./pages/Index";
 import Builder from "./pages/Builder";
 import Dashboard from "./pages/Dashboard";

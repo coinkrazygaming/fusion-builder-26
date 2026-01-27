@@ -1,11 +1,11 @@
-import { useState } from 'react';
-import { Send, Loader } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import { useState } from "react";
+import { Send, Loader } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 interface Message {
   id: string;
-  role: 'user' | 'assistant';
+  role: "user" | "assistant";
   content: string;
   timestamp: Date;
 }
@@ -13,13 +13,14 @@ interface Message {
 export default function BuilderCopilot() {
   const [messages, setMessages] = useState<Message[]>([
     {
-      id: '1',
-      role: 'assistant',
-      content: 'Hello! I\'m your AI Copilot. I can help you design and build your app. Try asking me things like "Add a dark mode toggle" or "Create a responsive hero section".',
+      id: "1",
+      role: "assistant",
+      content:
+        'Hello! I\'m your AI Copilot. I can help you design and build your app. Try asking me things like "Add a dark mode toggle" or "Create a responsive hero section".',
       timestamp: new Date(),
     },
   ]);
-  const [input, setInput] = useState('');
+  const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSend = async () => {
@@ -28,21 +29,22 @@ export default function BuilderCopilot() {
     // Add user message
     const userMessage: Message = {
       id: Date.now().toString(),
-      role: 'user',
+      role: "user",
       content: input,
       timestamp: new Date(),
     };
 
     setMessages((prev) => [...prev, userMessage]);
-    setInput('');
+    setInput("");
     setIsLoading(true);
 
     // Simulate AI response
     setTimeout(() => {
       const assistantMessage: Message = {
         id: (Date.now() + 1).toString(),
-        role: 'assistant',
-        content: 'I\'ll help you with that! Let me analyze your current design and make the necessary changes. This is where the AI would generate code and update your app.',
+        role: "assistant",
+        content:
+          "I'll help you with that! Let me analyze your current design and make the necessary changes. This is where the AI would generate code and update your app.",
         timestamp: new Date(),
       };
       setMessages((prev) => [...prev, assistantMessage]);
@@ -59,13 +61,13 @@ export default function BuilderCopilot() {
         {messages.map((message) => (
           <div
             key={message.id}
-            className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
+            className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}
           >
             <div
               className={`max-w-xs px-3 py-2 rounded-lg text-sm ${
-                message.role === 'user'
-                  ? 'bg-primary text-primary-foreground'
-                  : 'bg-muted text-foreground'
+                message.role === "user"
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-muted text-foreground"
               }`}
             >
               {message.content}
@@ -88,7 +90,7 @@ export default function BuilderCopilot() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => {
-            if (e.key === 'Enter') handleSend();
+            if (e.key === "Enter") handleSend();
           }}
           placeholder="Ask me anything..."
           className="text-sm h-9"

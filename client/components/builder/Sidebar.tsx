@@ -1,20 +1,30 @@
-import { Search, Layers2, Type, Button as ButtonIcon, Image as ImageIcon, Square } from 'lucide-react';
-import { Input } from '@/components/ui/input';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import {
+  Search,
+  Layers2,
+  Type,
+  Button as ButtonIcon,
+  Image as ImageIcon,
+  Square,
+} from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const COMPONENTS = [
-  { id: 'text', name: 'Text', icon: Type },
-  { id: 'button', name: 'Button', icon: ButtonIcon },
-  { id: 'input', name: 'Input', icon: Square },
-  { id: 'image', name: 'Image', icon: ImageIcon },
-  { id: 'container', name: 'Container', icon: Layers2 },
-  { id: 'card', name: 'Card', icon: Square },
+  { id: "text", name: "Text", icon: Type },
+  { id: "button", name: "Button", icon: ButtonIcon },
+  { id: "input", name: "Input", icon: Square },
+  { id: "image", name: "Image", icon: ImageIcon },
+  { id: "container", name: "Container", icon: Layers2 },
+  { id: "card", name: "Card", icon: Square },
 ];
 
 export default function BuilderSidebar() {
-  const handleDragStart = (e: React.DragEvent, component: typeof COMPONENTS[0]) => {
-    e.dataTransfer.effectAllowed = 'move';
-    e.dataTransfer.setData('component', JSON.stringify(component));
+  const handleDragStart = (
+    e: React.DragEvent,
+    component: (typeof COMPONENTS)[0],
+  ) => {
+    e.dataTransfer.effectAllowed = "move";
+    e.dataTransfer.setData("component", JSON.stringify(component));
   };
 
   return (
@@ -23,8 +33,12 @@ export default function BuilderSidebar() {
 
       <Tabs defaultValue="basic" className="flex-1 flex flex-col">
         <TabsList className="grid w-full grid-cols-2 mb-4">
-          <TabsTrigger value="basic" className="text-xs">Basic</TabsTrigger>
-          <TabsTrigger value="advanced" className="text-xs">Advanced</TabsTrigger>
+          <TabsTrigger value="basic" className="text-xs">
+            Basic
+          </TabsTrigger>
+          <TabsTrigger value="advanced" className="text-xs">
+            Advanced
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="basic" className="flex-1 overflow-y-auto space-y-2">
@@ -44,7 +58,10 @@ export default function BuilderSidebar() {
           })}
         </TabsContent>
 
-        <TabsContent value="advanced" className="flex-1 overflow-y-auto space-y-2">
+        <TabsContent
+          value="advanced"
+          className="flex-1 overflow-y-auto space-y-2"
+        >
           <div className="p-3 rounded-lg border border-border bg-background text-sm text-muted-foreground">
             Advanced components coming soon
           </div>

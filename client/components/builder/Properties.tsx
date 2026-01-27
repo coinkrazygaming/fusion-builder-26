@@ -1,8 +1,8 @@
-import { Settings2 } from 'lucide-react';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Slider } from '@/components/ui/slider';
+import { Settings2 } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Slider } from "@/components/ui/slider";
 
 export default function BuilderProperties() {
   return (
@@ -12,11 +12,20 @@ export default function BuilderProperties() {
         <h3 className="font-semibold text-sm">Properties</h3>
       </div>
 
-      <Tabs defaultValue="design" className="flex-1 flex flex-col overflow-hidden">
+      <Tabs
+        defaultValue="design"
+        className="flex-1 flex flex-col overflow-hidden"
+      >
         <TabsList className="grid w-full grid-cols-3 mb-4">
-          <TabsTrigger value="design" className="text-xs">Design</TabsTrigger>
-          <TabsTrigger value="layout" className="text-xs">Layout</TabsTrigger>
-          <TabsTrigger value="content" className="text-xs">Content</TabsTrigger>
+          <TabsTrigger value="design" className="text-xs">
+            Design
+          </TabsTrigger>
+          <TabsTrigger value="layout" className="text-xs">
+            Layout
+          </TabsTrigger>
+          <TabsTrigger value="content" className="text-xs">
+            Content
+          </TabsTrigger>
         </TabsList>
 
         <div className="flex-1 overflow-y-auto space-y-4">
@@ -24,7 +33,11 @@ export default function BuilderProperties() {
             <div className="space-y-2">
               <Label className="text-xs font-medium">Background Color</Label>
               <div className="flex gap-2">
-                <Input type="color" defaultValue="#ffffff" className="h-10 w-14" />
+                <Input
+                  type="color"
+                  defaultValue="#ffffff"
+                  className="h-10 w-14"
+                />
                 <Input type="text" placeholder="#ffffff" className="text-xs" />
               </div>
             </div>
@@ -47,7 +60,12 @@ export default function BuilderProperties() {
 
             <div className="space-y-2">
               <Label className="text-xs font-medium">Opacity</Label>
-              <Slider defaultValue={[100]} max={100} step={1} className="w-full" />
+              <Slider
+                defaultValue={[100]}
+                max={100}
+                step={1}
+                className="w-full"
+              />
               <span className="text-xs text-muted-foreground">100%</span>
             </div>
           </TabsContent>
@@ -76,10 +94,30 @@ export default function BuilderProperties() {
             <div className="space-y-2">
               <Label className="text-xs font-medium">Padding</Label>
               <div className="grid grid-cols-4 gap-2">
-                <Input type="number" placeholder="T" className="text-xs" defaultValue="0" />
-                <Input type="number" placeholder="R" className="text-xs" defaultValue="0" />
-                <Input type="number" placeholder="B" className="text-xs" defaultValue="0" />
-                <Input type="number" placeholder="L" className="text-xs" defaultValue="0" />
+                <Input
+                  type="number"
+                  placeholder="T"
+                  className="text-xs"
+                  defaultValue="0"
+                />
+                <Input
+                  type="number"
+                  placeholder="R"
+                  className="text-xs"
+                  defaultValue="0"
+                />
+                <Input
+                  type="number"
+                  placeholder="B"
+                  className="text-xs"
+                  defaultValue="0"
+                />
+                <Input
+                  type="number"
+                  placeholder="L"
+                  className="text-xs"
+                  defaultValue="0"
+                />
               </div>
             </div>
           </TabsContent>
@@ -96,7 +134,12 @@ export default function BuilderProperties() {
 
             <div className="space-y-2">
               <Label className="text-xs font-medium">Font Size</Label>
-              <Input type="number" placeholder="16" className="text-xs" defaultValue="16" />
+              <Input
+                type="number"
+                placeholder="16"
+                className="text-xs"
+                defaultValue="16"
+              />
             </div>
 
             <div className="space-y-2">
