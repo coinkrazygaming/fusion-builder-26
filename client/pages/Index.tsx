@@ -1,16 +1,14 @@
-import { ArrowRight, Zap, Palette, Code2, MessageSquare, Rocket, Globe } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
 
 export default function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
       {/* Navigation */}
-      <nav className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-50">
+      <nav className="border-b border-border bg-card/50 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-              <Zap className="w-5 h-5 text-primary-foreground" />
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center text-primary-foreground font-bold">
+              F
             </div>
             <h1 className="text-xl font-bold">Fusion</h1>
           </div>
@@ -22,9 +20,9 @@ export default function Index() {
               Features
             </a>
             <Link to="/builder">
-              <Button className="gap-2">
-                Get Started <ArrowRight className="w-4 h-4" />
-              </Button>
+              <button className="px-4 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition">
+                Get Started
+              </button>
             </Link>
           </div>
         </div>
@@ -51,22 +49,21 @@ export default function Index() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/builder" className="flex-1 sm:flex-none">
-                <Button size="lg" className="w-full sm:w-auto gap-2">
-                  Start Building <Rocket className="w-5 h-5" />
-                </Button>
+              <Link to="/builder">
+                <button className="w-full sm:w-auto px-6 py-3 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition text-lg font-medium">
+                  Start Building
+                </button>
               </Link>
-              <Button variant="outline" size="lg" className="gap-2">
-                <Globe className="w-5 h-5" /> Learn More
-              </Button>
+              <button className="w-full sm:w-auto px-6 py-3 border border-border rounded-md hover:bg-accent hover:text-accent-foreground transition text-lg font-medium">
+                Learn More
+              </button>
             </div>
 
             {/* Preview Box */}
             <div className="mt-16 rounded-2xl border border-border bg-card/30 overflow-hidden shadow-2xl aspect-video max-w-3xl mx-auto">
               <div className="w-full h-full bg-gradient-to-br from-primary/5 via-card to-accent/5 flex items-center justify-center">
                 <div className="text-center">
-                  <Code2 className="w-16 h-16 mx-auto mb-4 text-muted-foreground opacity-40" />
-                  <p className="text-muted-foreground">Visual editor with live code sync</p>
+                  <p className="text-muted-foreground text-lg">Visual editor with live code sync</p>
                 </div>
               </div>
             </div>
@@ -85,8 +82,8 @@ export default function Index() {
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               <div className="p-6 rounded-xl border border-border bg-background hover:border-primary/50 transition">
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                  <Zap className="w-6 h-6 text-primary" />
+                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 text-primary text-lg font-bold">
+                  ⚡
                 </div>
                 <h4 className="font-semibold text-lg mb-2">AI App Generator</h4>
                 <p className="text-sm text-muted-foreground">
@@ -95,8 +92,8 @@ export default function Index() {
               </div>
 
               <div className="p-6 rounded-xl border border-border bg-background hover:border-primary/50 transition">
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                  <Palette className="w-6 h-6 text-primary" />
+                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 text-primary text-lg font-bold">
+                  🎨
                 </div>
                 <h4 className="font-semibold text-lg mb-2">Visual Editor</h4>
                 <p className="text-sm text-muted-foreground">
@@ -105,8 +102,8 @@ export default function Index() {
               </div>
 
               <div className="p-6 rounded-xl border border-border bg-background hover:border-primary/50 transition">
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                  <Code2 className="w-6 h-6 text-primary" />
+                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 text-primary text-lg font-bold">
+                  &lt;/&gt;
                 </div>
                 <h4 className="font-semibold text-lg mb-2">Code ↔ Visual Sync</h4>
                 <p className="text-sm text-muted-foreground">
@@ -115,8 +112,8 @@ export default function Index() {
               </div>
 
               <div className="p-6 rounded-xl border border-border bg-background hover:border-primary/50 transition">
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                  <MessageSquare className="w-6 h-6 text-primary" />
+                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 text-primary text-lg font-bold">
+                  💬
                 </div>
                 <h4 className="font-semibold text-lg mb-2">AI Copilot</h4>
                 <p className="text-sm text-muted-foreground">
@@ -125,8 +122,8 @@ export default function Index() {
               </div>
 
               <div className="p-6 rounded-xl border border-border bg-background hover:border-primary/50 transition">
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                  <Rocket className="w-6 h-6 text-primary" />
+                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 text-primary text-lg font-bold">
+                  🚀
                 </div>
                 <h4 className="font-semibold text-lg mb-2">One-Click Deploy</h4>
                 <p className="text-sm text-muted-foreground">
@@ -135,8 +132,8 @@ export default function Index() {
               </div>
 
               <div className="p-6 rounded-xl border border-border bg-background hover:border-primary/50 transition">
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                  <Globe className="w-6 h-6 text-primary" />
+                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 text-primary text-lg font-bold">
+                  🌍
                 </div>
                 <h4 className="font-semibold text-lg mb-2">Export & Control</h4>
                 <p className="text-sm text-muted-foreground">
@@ -155,9 +152,9 @@ export default function Index() {
               Start with a simple idea and watch it become a fully-functional application in minutes.
             </p>
             <Link to="/builder">
-              <Button size="lg" className="gap-2">
-                Launch the Builder <ArrowRight className="w-5 h-5" />
-              </Button>
+              <button className="px-6 py-3 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition text-lg font-medium">
+                Launch the Builder
+              </button>
             </Link>
           </div>
         </section>
