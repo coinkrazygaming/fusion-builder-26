@@ -1,37 +1,52 @@
+import { 
+  Zap, 
+  Palette, 
+  Code2, 
+  MessageSquare, 
+  Rocket, 
+  ArrowRight,
+  ShieldCheck,
+  CheckCircle2,
+  Sparkles,
+  Layers
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+
 export default function Index() {
   const features = [
     {
-      icon: "⚡",
+      icon: <Zap className="w-6 h-6 text-yellow-500" />,
       title: "AI App Generator",
       description:
         "Describe your app in natural language and Fusion generates complete frontend, backend, and database schemas automatically.",
     },
     {
-      icon: "🎨",
+      icon: <Palette className="w-6 h-6 text-pink-500" />,
       title: "Visual Editor",
       description:
         "Drag-and-drop canvas with responsive design tools, component library, and real-time preview of your changes.",
     },
     {
-      icon: "</>",
+      icon: <Code2 className="w-6 h-6 text-blue-500" />,
       title: "Code ↔ Visual Sync",
       description:
         "Every visual change updates real code. Every code edit updates the visual editor. No fake blocks.",
     },
     {
-      icon: "💬",
+      icon: <MessageSquare className="w-6 h-6 text-purple-500" />,
       title: "AI Copilot",
       description:
         "Chat with AI to enhance your app. Ask for dark mode, Stripe integration, or any other feature modifications.",
     },
     {
-      icon: "🚀",
+      icon: <Rocket className="w-6 h-6 text-emerald-500" />,
       title: "One-Click Deploy",
       description:
         "Deploy to Vercel, Netlify, or Cloudflare with a single click. Get production-ready apps in seconds.",
     },
     {
-      icon: "🌍",
+      icon: <ShieldCheck className="w-6 h-6 text-indigo-500" />,
       title: "Export & Control",
       description:
         "Export to GitHub, Docker containers, or standalone executables. Full ownership of your source code.",
@@ -39,278 +54,110 @@ export default function Index() {
   ];
 
   return (
-    <div
-      style={{ minHeight: "100vh", background: "#f9fafb", color: "#1f2937" }}
-    >
+    <div className="min-h-screen bg-background text-foreground selection:bg-primary/20">
       {/* Navigation */}
-      <nav
-        style={{
-          padding: "1rem 1.5rem",
-          borderBottom: "1px solid #e5e7eb",
-          background: "#fff",
-          position: "sticky",
-          top: 0,
-          zIndex: 50,
-        }}
-      >
-        <div
-          style={{
-            maxWidth: "1280px",
-            margin: "0 auto",
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-          }}
-        >
-          <div
-            style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}
-          >
-            <div
-              style={{
-                width: "2rem",
-                height: "2rem",
-                borderRadius: "0.5rem",
-                background: "linear-gradient(135deg, #7c3aed, #ec4899)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                color: "#fff",
-                fontSize: "1rem",
-                fontWeight: "bold",
-              }}
-            >
-              F
+      <nav className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-md">
+        <div className="container flex h-16 items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary shadow-lg shadow-primary/20">
+              <span className="text-xl font-bold text-primary-foreground">F</span>
             </div>
-            <span style={{ fontSize: "1.25rem", fontWeight: "bold" }}>
-              Fusion
-            </span>
+            <span className="text-xl font-bold tracking-tight">Fusion</span>
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: "2rem" }}>
-            <a
-              href="#features"
-              style={{
-                fontSize: "0.875rem",
-                textDecoration: "none",
-                color: "#666",
-                cursor: "pointer",
-              }}
-            >
-              Features
-            </a>
-            <a
-              href="/dashboard"
-              style={{
-                fontSize: "0.875rem",
-                textDecoration: "none",
-                color: "#666",
-                cursor: "pointer",
-              }}
-            >
-              Dashboard
-            </a>
-            <a
-              href="/builder"
-              style={{
-                padding: "0.5rem 1rem",
-                background: "#7c3aed",
-                color: "#fff",
-                borderRadius: "0.375rem",
-                textDecoration: "none",
-                fontSize: "0.875rem",
-                fontWeight: "500",
-              }}
-            >
-              Get Started
-            </a>
+          <div className="hidden md:flex items-center gap-8">
+            <a href="#features" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Features</a>
+            <a href="#pricing" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Pricing</a>
+            <a href="/dashboard" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Dashboard</a>
+          </div>
+          <div className="flex items-center gap-4">
+             <Button variant="ghost" asChild className="hidden sm:flex">
+              <a href="/dashboard">Log in</a>
+            </Button>
+            <Button asChild className="rounded-full px-6 shadow-lg shadow-primary/20">
+              <a href="/builder">Get Started</a>
+            </Button>
           </div>
         </div>
       </nav>
 
       {/* Hero Section */}
-      <section
-        style={{
-          padding: "4rem 1.5rem",
-          textAlign: "center",
-          maxWidth: "1280px",
-          margin: "0 auto",
-        }}
-      >
-        <div
-          style={{
-            display: "inline-block",
-            padding: "0.375rem 0.75rem",
-            borderRadius: "9999px",
-            background: "rgba(236, 72, 153, 0.1)",
-            border: "1px solid rgba(236, 72, 153, 0.3)",
-            marginBottom: "1.5rem",
-          }}
-        >
-          <span
-            style={{
-              fontSize: "0.875rem",
-              fontWeight: "600",
-              color: "#ec4899",
-            }}
-          >
-            The AI-Powered App Builder
-          </span>
+      <section className="relative pt-20 pb-32 overflow-hidden">
+        {/* Background Gradients */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[800px] pointer-events-none -z-10 overflow-hidden">
+          <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/10 rounded-full blur-[120px]" />
+          <div className="absolute bottom-[20%] right-[-5%] w-[30%] h-[30%] bg-pink-500/10 rounded-full blur-[100px]" />
         </div>
 
-        <h1
-          style={{
-            fontSize: "clamp(2rem, 5vw, 3.75rem)",
-            fontWeight: "700",
-            marginBottom: "1.5rem",
-            lineHeight: "1.2",
-            maxWidth: "1000px",
-            margin: "0 auto 1.5rem",
-          }}
-        >
-          Build Web Apps{" "}
-          <span
-            style={{
-              background: "linear-gradient(90deg, #7c3aed, #ec4899, #7c3aed)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-            }}
-          >
-            in Minutes
-          </span>
-        </h1>
+        <div className="container text-center">
+          <Badge variant="outline" className="mb-6 px-4 py-1.5 border-primary/20 bg-primary/5 text-primary rounded-full animate-in fade-in slide-in-from-bottom-3 duration-500">
+            <Sparkles className="w-3.5 h-3.5 mr-2 fill-primary/20" />
+            The AI-Powered Full-Stack Builder
+          </Badge>
+          
+          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight lg:text-8xl mb-8 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100">
+            Build Web Apps <br />
+            <span className="bg-gradient-to-r from-primary via-pink-500 to-primary bg-[length:200%_auto] animate-gradient bg-clip-text text-transparent">
+              in Minutes
+            </span>
+          </h1>
 
-        <p
-          style={{
-            fontSize: "1.125rem",
-            color: "#666",
-            maxWidth: "640px",
-            margin: "0 auto 2rem",
-          }}
-        >
-          Describe what you want. Fusion generates a complete, production-ready
-          app with frontend, backend, database, and deployment — all with
-          AI-powered visual editing.
-        </p>
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed animate-in fade-in slide-in-from-bottom-5 duration-700 delay-200">
+            Describe what you want. Fusion generates a complete, production-ready
+            app with frontend, backend, database, and deployment — all with
+            AI-powered visual editing.
+          </p>
 
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: "1rem",
-            alignItems: "center",
-            justifyContent: "center",
-            marginBottom: "4rem",
-          }}
-        >
-          <a
-            href="/builder"
-            style={{
-              display: "inline-block",
-              padding: "0.75rem 1.5rem",
-              background: "#7c3aed",
-              color: "#fff",
-              borderRadius: "0.375rem",
-              textDecoration: "none",
-              fontSize: "1rem",
-              fontWeight: "500",
-            }}
-          >
-            Start Building →
-          </a>
-        </div>
+          <div className="flex flex-col sm:flex-row gap-4 items-center justify-center mb-20 animate-in fade-in slide-in-from-bottom-6 duration-700 delay-300">
+            <Button size="lg" asChild className="h-14 px-8 rounded-full text-lg font-semibold shadow-xl shadow-primary/25">
+              <a href="/builder">
+                Start Building Free
+                <ArrowRight className="ml-2 w-5 h-5" />
+              </a>
+            </Button>
+            <Button size="lg" variant="outline" className="h-14 px-8 rounded-full text-lg font-semibold bg-background/50 backdrop-blur-sm">
+              View Showcase
+            </Button>
+          </div>
 
-        {/* Preview Box */}
-        <div
-          style={{
-            borderRadius: "1rem",
-            border: "1px solid #e5e7eb",
-            background: "rgba(236, 72, 153, 0.05)",
-            aspectRatio: "16 / 9",
-            maxWidth: "960px",
-            margin: "0 auto",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <p style={{ color: "#999" }}>Visual editor with live code sync</p>
+          {/* Hero Preview */}
+          <div className="relative max-w-6xl mx-auto animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-500">
+            <div className="absolute -inset-1 bg-gradient-to-r from-primary/50 to-pink-500/50 rounded-2xl blur opacity-20" />
+            <div className="relative bg-background border rounded-2xl shadow-2xl overflow-hidden aspect-[16/10]">
+              <div className="absolute inset-0 bg-muted flex items-center justify-center group cursor-pointer">
+                <div className="text-center">
+                  <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300 shadow-inner">
+                    <Layers className="w-10 h-10 text-primary" />
+                  </div>
+                  <p className="font-bold text-2xl mb-2">Visual Editor Preview</p>
+                  <p className="text-muted-foreground">Click to watch the interactive demo</p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Features Section */}
-      <section
-        style={{
-          padding: "4rem 1.5rem",
-          background: "rgba(124, 58, 237, 0.03)",
-          borderTop: "1px solid #e5e7eb",
-        }}
-      >
-        <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
-          <div style={{ textAlign: "center", marginBottom: "4rem" }}>
-            <h2
-              style={{
-                fontSize: "2.25rem",
-                fontWeight: "700",
-                marginBottom: "1rem",
-              }}
-            >
-              Everything You Need
-            </h2>
-            <p
-              style={{
-                fontSize: "1.125rem",
-                color: "#666",
-                maxWidth: "640px",
-                margin: "0 auto",
-              }}
-            >
-              From idea to deployment, Fusion handles the entire development
-              process
+      <section id="features" className="py-24 bg-muted/30">
+        <div className="container">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">Everything You Need</h2>
+            <p className="text-lg text-muted-foreground">
+              From idea to deployment, Fusion handles the entire development process so you can focus on building what matters.
             </p>
           </div>
 
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(350px, 1fr))",
-              gap: "1.5rem",
-            }}
-          >
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {features.map((feature, index) => (
               <div
                 key={index}
-                style={{
-                  padding: "1.5rem",
-                  borderRadius: "0.75rem",
-                  border: "1px solid #e5e7eb",
-                  background: "#fff",
-                  transition: "all 0.2s",
-                }}
+                className="group p-8 rounded-3xl border bg-background hover:shadow-2xl hover:shadow-primary/5 transition-all duration-300"
               >
-                <div
-                  style={{
-                    width: "3rem",
-                    height: "3rem",
-                    borderRadius: "0.5rem",
-                    background: "rgba(124, 58, 237, 0.1)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontSize: "1.5rem",
-                    marginBottom: "1rem",
-                  }}
-                >
+                <div className="w-12 h-12 rounded-2xl bg-muted group-hover:bg-primary/10 flex items-center justify-center mb-6 transition-colors">
                   {feature.icon}
                 </div>
-                <h3
-                  style={{
-                    fontSize: "1.125rem",
-                    fontWeight: "600",
-                    marginBottom: "0.5rem",
-                  }}
-                >
-                  {feature.title}
-                </h3>
-                <p style={{ fontSize: "0.875rem", color: "#666" }}>
+                <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors">{feature.title}</h3>
+                <p className="text-muted-foreground leading-relaxed">
                   {feature.description}
                 </p>
               </div>
@@ -319,100 +166,73 @@ export default function Index() {
         </div>
       </section>
 
+      {/* Trust Section */}
+      <section className="py-20">
+        <div className="container text-center">
+          <p className="text-sm font-bold uppercase tracking-widest text-muted-foreground mb-12">Trusted by builders at</p>
+          <div className="flex flex-wrap justify-center items-center gap-12 md:gap-20 opacity-40 grayscale hover:grayscale-0 transition-all duration-500">
+            <div className="text-2xl font-black">STUDIO</div>
+            <div className="text-2xl font-black italic">VANTAGE</div>
+            <div className="text-2xl font-black tracking-tighter">PRISM</div>
+            <div className="text-2xl font-black underline decoration-primary decoration-4">LEVEL</div>
+            <div className="text-2xl font-black">COBALT</div>
+          </div>
+        </div>
+      </section>
+
       {/* CTA Section */}
-      <section
-        style={{
-          padding: "3rem 1.5rem",
-          maxWidth: "1280px",
-          margin: "0 auto",
-        }}
-      >
-        <div
-          style={{
-            textAlign: "center",
-            padding: "3rem",
-            borderRadius: "1rem",
-            background:
-              "linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(236, 72, 153, 0.1))",
-            border: "1px solid rgba(124, 58, 237, 0.2)",
-          }}
-        >
-          <h2
-            style={{
-              fontSize: "1.875rem",
-              fontWeight: "700",
-              marginBottom: "1rem",
-            }}
-          >
-            Ready to build?
-          </h2>
-          <p
-            style={{
-              fontSize: "1.125rem",
-              color: "#666",
-              marginBottom: "2rem",
-              maxWidth: "640px",
-              margin: "0 auto 2rem",
-            }}
-          >
-            Start with a simple idea and watch it become a fully-functional
-            application in minutes.
-          </p>
-          <a
-            href="/builder"
-            style={{
-              display: "inline-block",
-              padding: "0.75rem 1.5rem",
-              background: "#7c3aed",
-              color: "#fff",
-              borderRadius: "0.375rem",
-              textDecoration: "none",
-              fontSize: "1rem",
-              fontWeight: "500",
-            }}
-          >
-            Launch the Builder
-          </a>
+      <section className="py-24">
+        <div className="container">
+          <div className="relative rounded-[2.5rem] bg-primary overflow-hidden p-12 md:p-24 text-center text-primary-foreground shadow-2xl shadow-primary/20">
+            <div className="absolute top-0 right-0 w-[50%] h-[100%] bg-white/5 skew-x-12 translate-x-1/2" />
+            <div className="absolute bottom-0 left-0 w-[30%] h-[50%] bg-black/5 -skew-x-12 -translate-x-1/2" />
+            
+            <div className="relative z-10 max-w-3xl mx-auto">
+              <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-8">Ready to bring your ideas to life?</h2>
+              <p className="text-xl md:text-2xl text-primary-foreground/80 mb-10 leading-relaxed">
+                Start building today with the world's most advanced AI-powered application platform. No credit card required.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
+                <Button size="lg" variant="secondary" asChild className="h-14 px-10 rounded-full text-lg font-bold shadow-xl">
+                  <a href="/builder">Get Started Free</a>
+                </Button>
+                <div className="flex items-center gap-2 text-primary-foreground/70 font-medium">
+                  <CheckCircle2 className="w-5 h-5" />
+                  No code required
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer
-        style={{
-          borderTop: "1px solid #e5e7eb",
-          padding: "2rem 1.5rem",
-          background: "rgba(124, 58, 237, 0.03)",
-          marginTop: "4rem",
-        }}
-      >
-        <div
-          style={{
-            maxWidth: "1280px",
-            margin: "0 auto",
-            display: "flex",
-            flexDirection: "row",
-            justifyContent: "space-between",
-            alignItems: "center",
-            gap: "1rem",
-            flexWrap: "wrap",
-            fontSize: "0.875rem",
-            color: "#999",
-          }}
-        >
-          <div>© 2024 Fusion. Built with AI.</div>
-          <div style={{ display: "flex", gap: "1.5rem" }}>
-            <a href="#" style={{ color: "#999", textDecoration: "none" }}>
-              Docs
-            </a>
-            <a href="#" style={{ color: "#999", textDecoration: "none" }}>
-              GitHub
-            </a>
-            <a href="#" style={{ color: "#999", textDecoration: "none" }}>
-              Status
-            </a>
+      <footer className="border-t py-12 bg-muted/10">
+        <div className="container flex flex-col md:flex-row justify-between items-center gap-8 text-sm text-muted-foreground">
+          <div className="flex items-center gap-2">
+            <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-primary/20 text-primary font-bold">F</div>
+            <span className="font-bold text-foreground">Fusion</span>
+            <span className="ml-4">© 2024 Fusion Inc. All rights reserved.</span>
+          </div>
+          <div className="flex items-center gap-8">
+            <a href="#" className="hover:text-primary transition-colors">Documentation</a>
+            <a href="#" className="hover:text-primary transition-colors">Twitter</a>
+            <a href="#" className="hover:text-primary transition-colors">GitHub</a>
+            <a href="#" className="hover:text-primary transition-colors">Privacy Policy</a>
           </div>
         </div>
       </footer>
+
+      <style>{`
+        @keyframes gradient {
+          0% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+          100% { background-position: 0% 50%; }
+        }
+        .animate-gradient {
+          animation: gradient 6s ease infinite;
+        }
+      `}</style>
     </div>
   );
 }
