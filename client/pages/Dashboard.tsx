@@ -65,33 +65,29 @@ export default function Dashboard() {
   const [newProject, setNewProject] = useState({ name: "", description: "" });
 
   useEffect(() => {
-    const saved = localStorage.getItem("fusion_projects");
-    if (saved) {
-      setProjects(JSON.parse(saved));
-    } else {
-      const sampleProjects: Project[] = [
-        {
-          id: "1",
-          name: "SaaS Dashboard",
-          description: "Analytics dashboard with auth and billing integration",
-          created: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toLocaleDateString(),
-          updated: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toLocaleDateString(),
-          status: "published",
-          gradient: GRADIENTS[0],
-        },
-        {
-          id: "2",
-          name: "E-commerce Store",
-          description: "Full-featured online store with Stripe checkout",
-          created: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000).toLocaleDateString(),
-          updated: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toLocaleDateString(),
-          status: "published",
-          gradient: GRADIENTS[1],
-        },
-      ];
-      setProjects(sampleProjects);
-      localStorage.setItem("fusion_projects", JSON.stringify(sampleProjects));
-    }
+    fetch("/api/projects")
+      .then(res => res.json())
+      .then(data => {
+        if (data && data.length > 0) {
+          setProjects(data);
+        } else {
+          // Fallback to localStorage if server is empty
+          const saved = localStorage.getItem("fusion_projects");
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            setProjects(parsed);
+            // Sync to server
+            parsed.forEach((p: Project) => {
+              fetch("/api/projects", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(p),
+              });
+            });
+          }
+        }
+      })
+      .catch(err => console.error("Failed to fetch projects", err));
   }, []);
 
   const saveProjects = (updatedProjects: Project[]) => {
@@ -99,7 +95,7 @@ export default function Dashboard() {
     localStorage.setItem("fusion_projects", JSON.stringify(updatedProjects));
   };
 
-  const createProject = () => {
+  const createProject = async () => {
     if (!newProject.name.trim()) return;
 
     const project: Project = {
@@ -112,13 +108,31 @@ export default function Dashboard() {
       gradient: GRADIENTS[Math.floor(Math.random() * GRADIENTS.length)],
     };
 
-    saveProjects([...projects, project]);
+    const updated = [...projects, project];
+    saveProjects(updated);
+
+    try {
+      await fetch("/api/projects", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(project),
+      });
+    } catch (e) {
+      console.error("Failed to save to server", e);
+    }
+
     setNewProject({ name: "", description: "" });
     setIsCreateDialogOpen(false);
   };
 
-  const deleteProject = (id: string) => {
-    saveProjects(projects.filter((p) => p.id !== id));
+  const deleteProject = async (id: string) => {
+    const updated = projects.filter((p) => p.id !== id);
+    saveProjects(updated);
+    try {
+      await fetch(`/api/projects/${id}`, { method: "DELETE" });
+    } catch (e) {
+      console.error("Failed to delete from server", e);
+    }
   };
 
   const filteredProjects = projects.filter(
