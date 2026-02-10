@@ -225,11 +225,13 @@ export default function Builder() {
         {/* Sidebar */}
         {!isPreview && (
           <aside className="w-72 flex-shrink-0 flex flex-col border-r border-border">
-            <BuilderSidebar 
-              elements={elements} 
-              selectedId={selectedId} 
-              onSelect={setSelectedId} 
+            <BuilderSidebar
+              elements={elements}
+              selectedId={selectedId}
+              onSelect={setSelectedId}
               onAddElement={(type) => addElement(type)}
+              onDeleteElement={deleteElement}
+              onReorder={reorderElement}
             />
           </aside>
         )}
