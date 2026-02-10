@@ -38,12 +38,27 @@ export default function Builder() {
     }
   }, []);
 
-  const saveState = useCallback(() => {
-    localStorage.setItem("builder-state", JSON.stringify({ elements, rootElementIds }));
+  const saveState = useCallback(async () => {
+    const state = { elements, rootElementIds };
+    localStorage.setItem("builder-state", JSON.stringify(state));
+
+    // In a real app, we'd know the project ID from the URL
+    // For now we'll just show the toast
     toast({
       title: "Progress saved",
       description: "Your changes have been saved to local storage.",
     });
+
+    // Attempt to sync to a dummy project ID "default" on server
+    try {
+      await fetch("/api/projects/default", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ data: state, updated: new Date().toLocaleDateString() }),
+      });
+    } catch (e) {
+      console.warn("Server sync failed, but local save succeeded.");
+    }
   }, [elements, rootElementIds, toast]);
 
   const addElement = useCallback((type: ElementType, parentId?: string) => {
