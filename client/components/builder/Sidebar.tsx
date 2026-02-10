@@ -5,11 +5,14 @@ import {
   Button as ButtonIcon,
   Image as ImageIcon,
   Square,
+  MousePointer2,
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { CanvasElement, ElementType } from "@/types/builder";
+import { cn } from "@/lib/utils";
 
-const COMPONENTS = [
+const COMPONENTS: { id: ElementType; name: string; icon: any }[] = [
   { id: "text", name: "Text", icon: Type },
   { id: "button", name: "Button", icon: ButtonIcon },
   { id: "input", name: "Input", icon: Square },
@@ -18,52 +21,93 @@ const COMPONENTS = [
   { id: "card", name: "Card", icon: Square },
 ];
 
-export default function BuilderSidebar() {
-  const handleDragStart = (
-    e: React.DragEvent,
-    component: (typeof COMPONENTS)[0],
-  ) => {
-    e.dataTransfer.effectAllowed = "move";
-    e.dataTransfer.setData("component", JSON.stringify(component));
+interface BuilderSidebarProps {
+  elements: Record<string, CanvasElement>;
+  selectedId: string | null;
+  onSelect: (id: string | null) => void;
+  onAddElement: (type: ElementType) => void;
+}
+
+export default function BuilderSidebar({
+  elements,
+  selectedId,
+  onSelect,
+  onAddElement,
+}: BuilderSidebarProps) {
+  const handleDragStart = (e: React.DragEvent, type: ElementType) => {
+    e.dataTransfer.setData("componentType", type);
   };
 
-  return (
-    <div className="p-4 flex flex-col h-full">
-      <h3 className="font-semibold text-sm mb-4">Components</h3>
+  const elementList = Object.values(elements);
 
-      <Tabs defaultValue="basic" className="flex-1 flex flex-col">
-        <TabsList className="grid w-full grid-cols-2 mb-4">
-          <TabsTrigger value="basic" className="text-xs">
-            Basic
+  return (
+    <div className="flex flex-col h-full bg-background border-r border-border">
+      <Tabs defaultValue="components" className="flex-1 flex flex-col">
+        <TabsList className="grid w-full grid-cols-2 p-1 bg-muted/50">
+          <TabsTrigger value="components" className="text-xs">
+            Components
           </TabsTrigger>
-          <TabsTrigger value="advanced" className="text-xs">
-            Advanced
+          <TabsTrigger value="layers" className="text-xs">
+            Layers
           </TabsTrigger>
         </TabsList>
 
-        <TabsContent value="basic" className="flex-1 overflow-y-auto space-y-2">
-          {COMPONENTS.map((component) => {
-            const Icon = component.icon;
-            return (
-              <div
-                key={component.id}
-                draggable
-                onDragStart={(e) => handleDragStart(e, component)}
-                className="p-3 rounded-lg border border-border bg-background hover:border-primary/50 hover:bg-card cursor-move transition flex items-center gap-2 text-sm"
-              >
-                <Icon className="w-4 h-4 text-muted-foreground" />
-                {component.name}
-              </div>
-            );
-          })}
+        <TabsContent
+          value="components"
+          className="flex-1 overflow-y-auto p-4 space-y-4"
+        >
+          <div className="relative">
+            <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
+            <Input placeholder="Search components..." className="pl-8 h-9" />
+          </div>
+
+          <div className="grid grid-cols-2 gap-2">
+            {COMPONENTS.map((component) => {
+              const Icon = component.icon;
+              return (
+                <div
+                  key={component.id}
+                  draggable
+                  onDragStart={(e) => handleDragStart(e, component.id)}
+                  onClick={() => onAddElement(component.id)}
+                  className="p-3 rounded-lg border border-border bg-card hover:border-primary/50 hover:bg-accent cursor-pointer transition flex flex-col items-center justify-center gap-2 text-xs font-medium group"
+                >
+                  <div className="w-8 h-8 rounded-md bg-muted flex items-center justify-center group-hover:bg-primary/10 transition-colors">
+                    <Icon className="w-4 h-4 text-muted-foreground group-hover:text-primary" />
+                  </div>
+                  {component.name}
+                </div>
+              );
+            })}
+          </div>
         </TabsContent>
 
-        <TabsContent
-          value="advanced"
-          className="flex-1 overflow-y-auto space-y-2"
-        >
-          <div className="p-3 rounded-lg border border-border bg-background text-sm text-muted-foreground">
-            Advanced components coming soon
+        <TabsContent value="layers" className="flex-1 overflow-y-auto p-2">
+          <div className="space-y-1">
+            {elementList.length === 0 ? (
+              <p className="text-xs text-center text-muted-foreground py-8">
+                No elements on canvas
+              </p>
+            ) : (
+              elementList.map((el) => (
+                <div
+                  key={el.id}
+                  onClick={() => onSelect(el.id)}
+                  className={cn(
+                    "px-3 py-2 rounded-md text-xs flex items-center gap-2 cursor-pointer transition-colors",
+                    selectedId === el.id
+                      ? "bg-primary text-primary-foreground"
+                      : "hover:bg-muted"
+                  )}
+                >
+                  <MousePointer2 className="w-3 h-3" />
+                  {el.label}
+                  <span className="ml-auto text-[10px] opacity-50">
+                    {el.type}
+                  </span>
+                </div>
+              ))
+            )}
           </div>
         </TabsContent>
       </Tabs>
