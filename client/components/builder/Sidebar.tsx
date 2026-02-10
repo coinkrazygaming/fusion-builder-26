@@ -2,7 +2,7 @@ import {
   Search,
   Layers2,
   Type,
-  Button as ButtonIcon,
+  RectangleHorizontal as ButtonIcon,
   Image as ImageIcon,
   Square,
   MousePointer2,
