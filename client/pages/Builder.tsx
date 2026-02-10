@@ -123,6 +123,43 @@ export default function Builder() {
     if (selectedId === id) setSelectedId(null);
   }, [selectedId]);
 
+  const reorderElement = useCallback((id: string, direction: "up" | "down") => {
+    setElements(prev => {
+      const element = prev[id];
+      if (!element) return prev;
+
+      let siblings: string[] = [];
+      if (element.parentId) {
+        siblings = prev[element.parentId].children || [];
+      } else {
+        siblings = rootElementIds;
+      }
+
+      const index = siblings.indexOf(id);
+      if (index === -1) return prev;
+
+      const newSiblings = [...siblings];
+      const newIndex = direction === "up" ? index - 1 : index + 1;
+
+      if (newIndex < 0 || newIndex >= siblings.length) return prev;
+
+      [newSiblings[index], newSiblings[newIndex]] = [newSiblings[newIndex], newSiblings[index]];
+
+      if (element.parentId) {
+        return {
+          ...prev,
+          [element.parentId]: {
+            ...prev[element.parentId],
+            children: newSiblings,
+          },
+        };
+      } else {
+        setRootElementIds(newSiblings);
+        return prev;
+      }
+    });
+  }, [rootElementIds]);
+
   const handleCopilotCommand = useCallback((command: string) => {
     if (command.includes("add")) {
       if (command.includes("button")) addElement("button");
