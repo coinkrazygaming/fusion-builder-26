@@ -16,6 +16,7 @@ import BuilderCanvas from "@/components/builder/Canvas";
 import BuilderProperties from "@/components/builder/Properties";
 import BuilderCopilot from "@/components/builder/Copilot";
 import { CanvasElement, ElementType, ElementProperties } from "@/types/builder";
+import { cn } from "@/lib/utils";
 
 export default function Builder() {
   const { toast } = useToast();
