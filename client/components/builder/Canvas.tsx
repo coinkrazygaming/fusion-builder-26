@@ -1,5 +1,11 @@
 import { useState } from "react";
-import { Grid3x3, Smartphone, Tablet, Monitor, MousePointer2 } from "lucide-react";
+import {
+  Grid3x3,
+  Smartphone,
+  Tablet,
+  Monitor,
+  MousePointer2,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CanvasElement, ElementType } from "@/types/builder";
 import { cn } from "@/lib/utils";
@@ -76,7 +82,10 @@ export default function BuilderCanvas({
       textAlign: properties.textAlign,
       cursor: "pointer",
       position: "relative",
-      minHeight: element.type === "container" || element.type === "card" ? "100px" : "auto",
+      minHeight:
+        element.type === "container" || element.type === "card"
+          ? "100px"
+          : "auto",
       boxSizing: "border-box",
     };
 
@@ -88,7 +97,8 @@ export default function BuilderCanvas({
     const commonClasses = cn(
       "relative group transition-all duration-200",
       isSelected && "outline outline-2 outline-primary outline-offset-2 z-10",
-      !isSelected && "hover:outline hover:outline-1 hover:outline-primary/50 hover:outline-offset-1"
+      !isSelected &&
+        "hover:outline hover:outline-1 hover:outline-primary/50 hover:outline-offset-1",
     );
 
     const content = () => {
@@ -97,7 +107,10 @@ export default function BuilderCanvas({
           return <div style={style}>{properties.text || "Text Element"}</div>;
         case "button":
           return (
-            <button style={style} className="font-semibold shadow-sm active:scale-95 transition-transform">
+            <button
+              style={style}
+              className="font-semibold shadow-sm active:scale-95 transition-transform"
+            >
               {properties.text || "Button"}
             </button>
           );
@@ -116,7 +129,9 @@ export default function BuilderCanvas({
             <div
               style={{
                 ...style,
-                backgroundImage: properties.imageUrl ? `url(${properties.imageUrl})` : "none",
+                backgroundImage: properties.imageUrl
+                  ? `url(${properties.imageUrl})`
+                  : "none",
                 backgroundSize: "cover",
                 backgroundPosition: "center",
                 display: "flex",
@@ -141,8 +156,9 @@ export default function BuilderCanvas({
               onDragOver={handleDragOver}
               onDrop={(e) => handleDrop(e, id)}
               className={cn(
-                element.type === "card" && "shadow-md bg-card border border-border",
-                "min-h-[100px]"
+                element.type === "card" &&
+                  "shadow-md bg-card border border-border",
+                "min-h-[100px]",
               )}
             >
               {element.children?.map((childId) => renderElement(childId))}
@@ -229,7 +245,8 @@ export default function BuilderCanvas({
           className={cn(
             getCanvasWidth(),
             "min-h-full rounded-xl border border-border bg-background shadow-2xl relative transition-all duration-300 p-8",
-            rootElementIds.length === 0 && "flex items-center justify-center border-dashed border-2 border-primary/20"
+            rootElementIds.length === 0 &&
+              "flex items-center justify-center border-dashed border-2 border-primary/20",
           )}
         >
           {rootElementIds.length === 0 ? (
@@ -237,9 +254,12 @@ export default function BuilderCanvas({
               <div className="w-16 h-16 rounded-full bg-primary/5 flex items-center justify-center mx-auto mb-6">
                 <Grid3x3 className="w-8 h-8 text-primary/40" />
               </div>
-              <h3 className="font-bold text-xl mb-2 text-foreground">Start Building</h3>
+              <h3 className="font-bold text-xl mb-2 text-foreground">
+                Start Building
+              </h3>
               <p className="text-sm text-muted-foreground max-w-[240px] mx-auto leading-relaxed">
-                Drag components from the sidebar or click to add them to your canvas.
+                Drag components from the sidebar or click to add them to your
+                canvas.
               </p>
             </div>
           ) : (

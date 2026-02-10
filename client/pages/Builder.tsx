@@ -1,13 +1,13 @@
 import { useState, useCallback, useEffect } from "react";
-import { 
-  Play, 
-  Save, 
-  ChevronLeft, 
-  Download, 
-  Share2, 
-  Undo2, 
+import {
+  Play,
+  Save,
+  ChevronLeft,
+  Download,
+  Share2,
+  Undo2,
   Redo2,
-  Settings
+  Settings,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
@@ -55,7 +55,10 @@ export default function Builder() {
       await fetch("/api/projects/default", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ data: state, updated: new Date().toLocaleDateString() }),
+        body: JSON.stringify({
+          data: state,
+          updated: new Date().toLocaleDateString(),
+        }),
       });
     } catch (e) {
       console.warn("Server sync failed, but local save succeeded.");
@@ -64,14 +67,48 @@ export default function Builder() {
 
   const addElement = useCallback((type: ElementType, parentId?: string) => {
     const id = Math.random().toString(36).substring(2, 9);
-    
+
     const defaultProperties: Record<ElementType, ElementProperties> = {
-      text: { text: "New Text Element", fontSize: "16px", color: "#000000", padding: "8px" },
-      button: { text: "Click Me", backgroundColor: "#7c3aed", color: "#ffffff", padding: "10px 20px", borderRadius: "8px" },
-      input: { placeholder: "Enter text...", padding: "10px", borderRadius: "6px", border: "1px solid #e5e7eb", width: "100%" },
+      text: {
+        text: "New Text Element",
+        fontSize: "16px",
+        color: "#000000",
+        padding: "8px",
+      },
+      button: {
+        text: "Click Me",
+        backgroundColor: "#7c3aed",
+        color: "#ffffff",
+        padding: "10px 20px",
+        borderRadius: "8px",
+      },
+      input: {
+        placeholder: "Enter text...",
+        padding: "10px",
+        borderRadius: "6px",
+        border: "1px solid #e5e7eb",
+        width: "100%",
+      },
       image: { width: "100%", height: "200px", borderRadius: "8px" },
-      container: { padding: "20px", display: "flex", flexDirection: "column", gap: "10px", backgroundColor: "#f9fafb", borderRadius: "12px", border: "1px dashed #e5e7eb" },
-      card: { padding: "20px", display: "flex", flexDirection: "column", gap: "12px", backgroundColor: "#ffffff", borderRadius: "16px", boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)", border: "1px solid #f3f4f6" },
+      container: {
+        padding: "20px",
+        display: "flex",
+        flexDirection: "column",
+        gap: "10px",
+        backgroundColor: "#f9fafb",
+        borderRadius: "12px",
+        border: "1px dashed #e5e7eb",
+      },
+      card: {
+        padding: "20px",
+        display: "flex",
+        flexDirection: "column",
+        gap: "12px",
+        backgroundColor: "#ffffff",
+        borderRadius: "16px",
+        boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)",
+        border: "1px solid #f3f4f6",
+      },
     };
 
     const newElement: CanvasElement = {
@@ -82,10 +119,10 @@ export default function Builder() {
       parentId,
     };
 
-    setElements(prev => ({ ...prev, [id]: newElement }));
-    
+    setElements((prev) => ({ ...prev, [id]: newElement }));
+
     if (parentId) {
-      setElements(prev => {
+      setElements((prev) => {
         const parent = prev[parentId];
         return {
           ...prev,
@@ -96,102 +133,137 @@ export default function Builder() {
         };
       });
     } else {
-      setRootElementIds(prev => [...prev, id]);
+      setRootElementIds((prev) => [...prev, id]);
     }
 
     setSelectedId(id);
   }, []);
 
-  const updateElement = useCallback((id: string, updates: Partial<CanvasElement>) => {
-    setElements(prev => ({
-      ...prev,
-      [id]: { ...prev[id], ...updates },
-    }));
-  }, []);
+  const updateElement = useCallback(
+    (id: string, updates: Partial<CanvasElement>) => {
+      setElements((prev) => ({
+        ...prev,
+        [id]: { ...prev[id], ...updates },
+      }));
+    },
+    [],
+  );
 
-  const deleteElement = useCallback((id: string) => {
-    setElements(prev => {
-      const newElements = { ...prev };
-      const element = newElements[id];
-      
-      // Remove from parent's children
-      if (element.parentId) {
-        const parent = newElements[element.parentId];
-        newElements[element.parentId] = {
-          ...parent,
-          children: parent.children?.filter(childId => childId !== id),
+  const deleteElement = useCallback(
+    (id: string) => {
+      setElements((prev) => {
+        const newElements = { ...prev };
+        const element = newElements[id];
+
+        // Remove from parent's children
+        if (element.parentId) {
+          const parent = newElements[element.parentId];
+          newElements[element.parentId] = {
+            ...parent,
+            children: parent.children?.filter((childId) => childId !== id),
+          };
+        } else {
+          setRootElementIds((prevIds) =>
+            prevIds.filter((prevId) => prevId !== id),
+          );
+        }
+
+        // Recursively delete children
+        const deleteRecursive = (targetId: string) => {
+          const target = newElements[targetId];
+          target.children?.forEach((childId) => deleteRecursive(childId));
+          delete newElements[targetId];
         };
-      } else {
-        setRootElementIds(prevIds => prevIds.filter(prevId => prevId !== id));
+
+        deleteRecursive(id);
+        return newElements;
+      });
+
+      if (selectedId === id) setSelectedId(null);
+    },
+    [selectedId],
+  );
+
+  const reorderElement = useCallback(
+    (id: string, direction: "up" | "down") => {
+      setElements((prev) => {
+        const element = prev[id];
+        if (!element) return prev;
+
+        let siblings: string[] = [];
+        if (element.parentId) {
+          siblings = prev[element.parentId].children || [];
+        } else {
+          siblings = rootElementIds;
+        }
+
+        const index = siblings.indexOf(id);
+        if (index === -1) return prev;
+
+        const newSiblings = [...siblings];
+        const newIndex = direction === "up" ? index - 1 : index + 1;
+
+        if (newIndex < 0 || newIndex >= siblings.length) return prev;
+
+        [newSiblings[index], newSiblings[newIndex]] = [
+          newSiblings[newIndex],
+          newSiblings[index],
+        ];
+
+        if (element.parentId) {
+          return {
+            ...prev,
+            [element.parentId]: {
+              ...prev[element.parentId],
+              children: newSiblings,
+            },
+          };
+        } else {
+          setRootElementIds(newSiblings);
+          return prev;
+        }
+      });
+    },
+    [rootElementIds],
+  );
+
+  const handleCopilotCommand = useCallback(
+    (command: string) => {
+      if (command.includes("add")) {
+        if (command.includes("button")) addElement("button");
+        else if (command.includes("text")) addElement("text");
+        else if (command.includes("input")) addElement("input");
+        else if (command.includes("card")) addElement("card");
+        else if (command.includes("container")) addElement("container");
+        else if (command.includes("image")) addElement("image");
+      } else if (command.includes("color") && selectedId) {
+        if (command.includes("blue"))
+          updateElement(selectedId, {
+            properties: {
+              ...elements[selectedId].properties,
+              backgroundColor: "#3b82f6",
+            },
+          });
+        else if (command.includes("red"))
+          updateElement(selectedId, {
+            properties: {
+              ...elements[selectedId].properties,
+              backgroundColor: "#ef4444",
+            },
+          });
+        else if (command.includes("green"))
+          updateElement(selectedId, {
+            properties: {
+              ...elements[selectedId].properties,
+              backgroundColor: "#22c55e",
+            },
+          });
+      } else if (command.includes("delete") && selectedId) {
+        deleteElement(selectedId);
       }
-
-      // Recursively delete children
-      const deleteRecursive = (targetId: string) => {
-        const target = newElements[targetId];
-        target.children?.forEach(childId => deleteRecursive(childId));
-        delete newElements[targetId];
-      };
-
-      deleteRecursive(id);
-      return newElements;
-    });
-    
-    if (selectedId === id) setSelectedId(null);
-  }, [selectedId]);
-
-  const reorderElement = useCallback((id: string, direction: "up" | "down") => {
-    setElements(prev => {
-      const element = prev[id];
-      if (!element) return prev;
-
-      let siblings: string[] = [];
-      if (element.parentId) {
-        siblings = prev[element.parentId].children || [];
-      } else {
-        siblings = rootElementIds;
-      }
-
-      const index = siblings.indexOf(id);
-      if (index === -1) return prev;
-
-      const newSiblings = [...siblings];
-      const newIndex = direction === "up" ? index - 1 : index + 1;
-
-      if (newIndex < 0 || newIndex >= siblings.length) return prev;
-
-      [newSiblings[index], newSiblings[newIndex]] = [newSiblings[newIndex], newSiblings[index]];
-
-      if (element.parentId) {
-        return {
-          ...prev,
-          [element.parentId]: {
-            ...prev[element.parentId],
-            children: newSiblings,
-          },
-        };
-      } else {
-        setRootElementIds(newSiblings);
-        return prev;
-      }
-    });
-  }, [rootElementIds]);
-
-  const handleCopilotCommand = useCallback((command: string) => {
-    if (command.includes("add")) {
-      if (command.includes("button")) addElement("button");
-      else if (command.includes("text")) addElement("text");
-      else if (command.includes("input")) addElement("input");
-      else if (command.includes("card")) addElement("card");
-      else if (command.includes("container")) addElement("container");
-      else if (command.includes("image")) addElement("image");
-    } else if (command.includes("color") && selectedId) {
-      if (command.includes("blue")) updateElement(selectedId, { properties: { ...elements[selectedId].properties, backgroundColor: "#3b82f6" } });
-      else if (command.includes("red")) updateElement(selectedId, { properties: { ...elements[selectedId].properties, backgroundColor: "#ef4444" } });
-      else if (command.includes("green")) updateElement(selectedId, { properties: { ...elements[selectedId].properties, backgroundColor: "#22c55e" } });
-    } else if (command.includes("delete") && selectedId) {
-      deleteElement(selectedId);
-    }
-  }, [addElement, deleteElement, elements, selectedId, updateElement]);
+    },
+    [addElement, deleteElement, elements, selectedId, updateElement],
+  );
 
   const selectedElement = selectedId ? elements[selectedId] : null;
 
@@ -205,8 +277,12 @@ export default function Builder() {
           </Button>
           <div className="h-6 w-[1px] bg-border mx-1" />
           <div className="flex flex-col">
-            <span className="text-sm font-bold tracking-tight">Project Delta</span>
-            <span className="text-[10px] text-muted-foreground font-medium uppercase tracking-widest">Draft • Saved</span>
+            <span className="text-sm font-bold tracking-tight">
+              Project Delta
+            </span>
+            <span className="text-[10px] text-muted-foreground font-medium uppercase tracking-widest">
+              Draft • Saved
+            </span>
           </div>
         </div>
 
@@ -219,11 +295,25 @@ export default function Builder() {
               <Redo2 className="h-4 w-4" />
             </Button>
           </div>
-          <Button variant="outline" size="sm" className="h-9 gap-2 px-4 shadow-sm" onClick={() => setIsPreview(!isPreview)}>
-            <Play className={cn("h-3.5 w-3.5 fill-current", isPreview && "text-primary")} />
+          <Button
+            variant="outline"
+            size="sm"
+            className="h-9 gap-2 px-4 shadow-sm"
+            onClick={() => setIsPreview(!isPreview)}
+          >
+            <Play
+              className={cn(
+                "h-3.5 w-3.5 fill-current",
+                isPreview && "text-primary",
+              )}
+            />
             {isPreview ? "Exit Preview" : "Preview"}
           </Button>
-          <Button size="sm" className="h-9 gap-2 px-4 shadow-lg shadow-primary/20" onClick={saveState}>
+          <Button
+            size="sm"
+            className="h-9 gap-2 px-4 shadow-lg shadow-primary/20"
+            onClick={saveState}
+          >
             <Save className="h-3.5 w-3.5" />
             Save Changes
           </Button>
@@ -254,7 +344,7 @@ export default function Builder() {
 
         {/* Main Canvas */}
         <section className="flex-1 flex flex-col relative overflow-hidden">
-          <BuilderCanvas 
+          <BuilderCanvas
             elements={elements}
             rootElementIds={rootElementIds}
             selectedId={selectedId}
@@ -268,7 +358,7 @@ export default function Builder() {
           <aside className="w-80 flex-shrink-0 flex flex-col border-l border-border">
             <div className="flex-1 flex flex-col overflow-hidden">
               <div className="flex-1 flex flex-col overflow-hidden min-h-[50%] border-b border-border">
-                 <BuilderProperties 
+                <BuilderProperties
                   selectedElement={selectedElement}
                   onUpdate={updateElement}
                   onDelete={deleteElement}

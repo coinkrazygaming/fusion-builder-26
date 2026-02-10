@@ -1,4 +1,10 @@
-export type ElementType = "text" | "button" | "input" | "container" | "image" | "card";
+export type ElementType =
+  | "text"
+  | "button"
+  | "input"
+  | "container"
+  | "image"
+  | "card";
 
 export interface ElementProperties {
   text?: string;

@@ -1,4 +1,13 @@
-import { Settings2, Trash2, AlignLeft, AlignCenter, AlignRight, Type, Maximize2, Layers } from "lucide-react";
+import {
+  Settings2,
+  Trash2,
+  AlignLeft,
+  AlignCenter,
+  AlignRight,
+  Type,
+  Maximize2,
+  Layers,
+} from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -55,7 +64,9 @@ export default function BuilderProperties({
       <div className="p-4 border-b border-border flex items-center justify-between bg-muted/30">
         <div className="flex items-center gap-2">
           <Settings2 className="w-4 h-4 text-primary" />
-          <h3 className="font-bold text-xs uppercase tracking-wider text-foreground">Properties</h3>
+          <h3 className="font-bold text-xs uppercase tracking-wider text-foreground">
+            Properties
+          </h3>
         </div>
         <Button
           variant="ghost"
@@ -67,15 +78,27 @@ export default function BuilderProperties({
         </Button>
       </div>
 
-      <Tabs defaultValue="content" className="flex-1 flex flex-col overflow-hidden">
+      <Tabs
+        defaultValue="content"
+        className="flex-1 flex flex-col overflow-hidden"
+      >
         <TabsList className="grid w-full grid-cols-3 p-1 bg-muted/50 rounded-none border-b border-border">
-          <TabsTrigger value="content" className="text-[10px] font-bold uppercase tracking-tight data-[state=active]:bg-background">
+          <TabsTrigger
+            value="content"
+            className="text-[10px] font-bold uppercase tracking-tight data-[state=active]:bg-background"
+          >
             Content
           </TabsTrigger>
-          <TabsTrigger value="design" className="text-[10px] font-bold uppercase tracking-tight data-[state=active]:bg-background">
+          <TabsTrigger
+            value="design"
+            className="text-[10px] font-bold uppercase tracking-tight data-[state=active]:bg-background"
+          >
             Style
           </TabsTrigger>
-          <TabsTrigger value="layout" className="text-[10px] font-bold uppercase tracking-tight data-[state=active]:bg-background">
+          <TabsTrigger
+            value="layout"
+            className="text-[10px] font-bold uppercase tracking-tight data-[state=active]:bg-background"
+          >
             Layout
           </TabsTrigger>
         </TabsList>
@@ -90,7 +113,12 @@ export default function BuilderProperties({
                 </Label>
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="el-label" className="text-[11px] font-medium text-muted-foreground">Element Name</Label>
+                <Label
+                  htmlFor="el-label"
+                  className="text-[11px] font-medium text-muted-foreground"
+                >
+                  Element Name
+                </Label>
                 <Input
                   id="el-label"
                   value={selectedElement.label}
@@ -100,9 +128,10 @@ export default function BuilderProperties({
               </div>
             </div>
 
-            {(selectedElement.type === "text" || selectedElement.type === "button") && (
+            {(selectedElement.type === "text" ||
+              selectedElement.type === "button") && (
               <div className="space-y-3">
-                 <Label className="text-[10px] font-bold uppercase text-muted-foreground tracking-widest">
+                <Label className="text-[10px] font-bold uppercase text-muted-foreground tracking-widest">
                   Content
                 </Label>
                 <textarea
@@ -116,10 +145,14 @@ export default function BuilderProperties({
 
             {selectedElement.type === "input" && (
               <div className="space-y-1.5">
-                <Label className="text-[11px] font-medium text-muted-foreground">Placeholder</Label>
+                <Label className="text-[11px] font-medium text-muted-foreground">
+                  Placeholder
+                </Label>
                 <Input
                   value={selectedElement.properties.placeholder || ""}
-                  onChange={(e) => updateProperty("placeholder", e.target.value)}
+                  onChange={(e) =>
+                    updateProperty("placeholder", e.target.value)
+                  }
                   className="h-8 text-xs bg-muted/30 border-none"
                 />
               </div>
@@ -127,7 +160,9 @@ export default function BuilderProperties({
 
             {selectedElement.type === "image" && (
               <div className="space-y-1.5">
-                <Label className="text-[11px] font-medium text-muted-foreground">Source URL</Label>
+                <Label className="text-[11px] font-medium text-muted-foreground">
+                  Source URL
+                </Label>
                 <Input
                   value={selectedElement.properties.imageUrl || ""}
                   onChange={(e) => updateProperty("imageUrl", e.target.value)}
@@ -145,7 +180,9 @@ export default function BuilderProperties({
               </Label>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <span className="text-[10px] text-muted-foreground font-medium">Font Size</span>
+                  <span className="text-[10px] text-muted-foreground font-medium">
+                    Font Size
+                  </span>
                   <Input
                     value={selectedElement.properties.fontSize || "16px"}
                     onChange={(e) => updateProperty("fontSize", e.target.value)}
@@ -153,7 +190,9 @@ export default function BuilderProperties({
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <span className="text-[10px] text-muted-foreground font-medium">Weight</span>
+                  <span className="text-[10px] text-muted-foreground font-medium">
+                    Weight
+                  </span>
                   <Select
                     value={selectedElement.properties.fontWeight || "400"}
                     onValueChange={(v) => updateProperty("fontWeight", v)}
@@ -171,30 +210,56 @@ export default function BuilderProperties({
                   </Select>
                 </div>
               </div>
-              
+
               <div className="space-y-1.5">
-                 <span className="text-[10px] text-muted-foreground font-medium">Alignment</span>
+                <span className="text-[10px] text-muted-foreground font-medium">
+                  Alignment
+                </span>
                 <div className="flex bg-muted/30 p-1 rounded-lg">
                   <Button
-                    variant={selectedElement.properties.textAlign === "left" ? "background" : "ghost"}
+                    variant={
+                      selectedElement.properties.textAlign === "left"
+                        ? "background"
+                        : "ghost"
+                    }
                     size="sm"
-                    className={cn("flex-1 h-7 rounded-md", selectedElement.properties.textAlign === "left" && "bg-background shadow-sm")}
+                    className={cn(
+                      "flex-1 h-7 rounded-md",
+                      selectedElement.properties.textAlign === "left" &&
+                        "bg-background shadow-sm",
+                    )}
                     onClick={() => updateProperty("textAlign", "left")}
                   >
                     <AlignLeft className="w-3.5 h-3.5" />
                   </Button>
                   <Button
-                    variant={selectedElement.properties.textAlign === "center" ? "background" : "ghost"}
+                    variant={
+                      selectedElement.properties.textAlign === "center"
+                        ? "background"
+                        : "ghost"
+                    }
                     size="sm"
-                    className={cn("flex-1 h-7 rounded-md", selectedElement.properties.textAlign === "center" && "bg-background shadow-sm")}
+                    className={cn(
+                      "flex-1 h-7 rounded-md",
+                      selectedElement.properties.textAlign === "center" &&
+                        "bg-background shadow-sm",
+                    )}
                     onClick={() => updateProperty("textAlign", "center")}
                   >
                     <AlignCenter className="w-3.5 h-3.5" />
                   </Button>
                   <Button
-                    variant={selectedElement.properties.textAlign === "right" ? "background" : "ghost"}
+                    variant={
+                      selectedElement.properties.textAlign === "right"
+                        ? "background"
+                        : "ghost"
+                    }
                     size="sm"
-                    className={cn("flex-1 h-7 rounded-md", selectedElement.properties.textAlign === "right" && "bg-background shadow-sm")}
+                    className={cn(
+                      "flex-1 h-7 rounded-md",
+                      selectedElement.properties.textAlign === "right" &&
+                        "bg-background shadow-sm",
+                    )}
                     onClick={() => updateProperty("textAlign", "right")}
                   >
                     <AlignRight className="w-3.5 h-3.5" />
@@ -211,19 +276,29 @@ export default function BuilderProperties({
               </Label>
               <div className="grid gap-3">
                 <div className="flex items-center justify-between bg-muted/20 p-2 rounded-xl border border-border/50">
-                  <span className="text-[11px] font-medium pl-1">Background</span>
+                  <span className="text-[11px] font-medium pl-1">
+                    Background
+                  </span>
                   <div className="flex gap-2">
                     <Input
                       type="color"
-                      value={selectedElement.properties.backgroundColor || "#ffffff"}
-                      onChange={(e) => updateProperty("backgroundColor", e.target.value)}
+                      value={
+                        selectedElement.properties.backgroundColor || "#ffffff"
+                      }
+                      onChange={(e) =>
+                        updateProperty("backgroundColor", e.target.value)
+                      }
                       className="h-6 w-6 p-0 border-none bg-transparent cursor-pointer"
                     />
-                    <span className="text-[10px] font-mono w-14 text-center">{selectedElement.properties.backgroundColor || "#FFF"}</span>
+                    <span className="text-[10px] font-mono w-14 text-center">
+                      {selectedElement.properties.backgroundColor || "#FFF"}
+                    </span>
                   </div>
                 </div>
                 <div className="flex items-center justify-between bg-muted/20 p-2 rounded-xl border border-border/50">
-                  <span className="text-[11px] font-medium pl-1">Text Color</span>
+                  <span className="text-[11px] font-medium pl-1">
+                    Text Color
+                  </span>
                   <div className="flex gap-2">
                     <Input
                       type="color"
@@ -231,7 +306,9 @@ export default function BuilderProperties({
                       onChange={(e) => updateProperty("color", e.target.value)}
                       className="h-6 w-6 p-0 border-none bg-transparent cursor-pointer"
                     />
-                    <span className="text-[10px] font-mono w-14 text-center">{selectedElement.properties.color || "#000"}</span>
+                    <span className="text-[10px] font-mono w-14 text-center">
+                      {selectedElement.properties.color || "#000"}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -245,12 +322,20 @@ export default function BuilderProperties({
               </Label>
               <div className="space-y-3">
                 <div className="flex justify-between items-center mb-1">
-                  <Label className="text-[11px] font-medium">Border Radius</Label>
-                  <span className="text-[10px] font-mono text-muted-foreground">{selectedElement.properties.borderRadius || "0px"}</span>
+                  <Label className="text-[11px] font-medium">
+                    Border Radius
+                  </Label>
+                  <span className="text-[10px] font-mono text-muted-foreground">
+                    {selectedElement.properties.borderRadius || "0px"}
+                  </span>
                 </div>
                 <Slider
-                  value={[parseInt(selectedElement.properties.borderRadius || "0")]}
-                  onValueChange={(v) => updateProperty("borderRadius", `${v[0]}px`)}
+                  value={[
+                    parseInt(selectedElement.properties.borderRadius || "0"),
+                  ]}
+                  onValueChange={(v) =>
+                    updateProperty("borderRadius", `${v[0]}px`)
+                  }
                   max={50}
                   step={1}
                 />
@@ -260,12 +345,25 @@ export default function BuilderProperties({
                 <div className="flex justify-between items-center mb-1">
                   <Label className="text-[11px] font-medium">Opacity</Label>
                   <span className="text-[10px] font-mono text-muted-foreground">
-                    {Math.round(parseFloat(selectedElement.properties.opacity || "1") * 100)}%
+                    {Math.round(
+                      parseFloat(selectedElement.properties.opacity || "1") *
+                        100,
+                    )}
+                    %
                   </span>
                 </div>
                 <Slider
-                  value={[parseInt((parseFloat(selectedElement.properties.opacity || "1") * 100).toString())]}
-                  onValueChange={(v) => updateProperty("opacity", (v[0] / 100).toString())}
+                  value={[
+                    parseInt(
+                      (
+                        parseFloat(selectedElement.properties.opacity || "1") *
+                        100
+                      ).toString(),
+                    ),
+                  ]}
+                  onValueChange={(v) =>
+                    updateProperty("opacity", (v[0] / 100).toString())
+                  }
                   max={100}
                   step={1}
                 />
@@ -283,10 +381,18 @@ export default function BuilderProperties({
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="none">None</SelectItem>
-                  <SelectItem value="0 1px 2px 0 rgb(0 0 0 / 0.05)">Small</SelectItem>
-                  <SelectItem value="0 4px 6px -1px rgb(0 0 0 / 0.1)">Medium</SelectItem>
-                  <SelectItem value="0 10px 15px -3px rgb(0 0 0 / 0.1)">Large</SelectItem>
-                  <SelectItem value="0 20px 25px -5px rgb(0 0 0 / 0.1)">Extra Large</SelectItem>
+                  <SelectItem value="0 1px 2px 0 rgb(0 0 0 / 0.05)">
+                    Small
+                  </SelectItem>
+                  <SelectItem value="0 4px 6px -1px rgb(0 0 0 / 0.1)">
+                    Medium
+                  </SelectItem>
+                  <SelectItem value="0 10px 15px -3px rgb(0 0 0 / 0.1)">
+                    Large
+                  </SelectItem>
+                  <SelectItem value="0 20px 25px -5px rgb(0 0 0 / 0.1)">
+                    Extra Large
+                  </SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -294,7 +400,7 @@ export default function BuilderProperties({
 
           <TabsContent value="layout" className="space-y-6 mt-0">
             <div className="space-y-4">
-               <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2">
                 <Maximize2 className="w-3.5 h-3.5 text-muted-foreground" />
                 <Label className="text-[10px] font-bold uppercase text-muted-foreground tracking-widest">
                   Dimensions
@@ -302,7 +408,9 @@ export default function BuilderProperties({
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <Label className="text-[10px] text-muted-foreground">Width</Label>
+                  <Label className="text-[10px] text-muted-foreground">
+                    Width
+                  </Label>
                   <Input
                     value={selectedElement.properties.width || "auto"}
                     onChange={(e) => updateProperty("width", e.target.value)}
@@ -311,7 +419,9 @@ export default function BuilderProperties({
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-[10px] text-muted-foreground">Height</Label>
+                  <Label className="text-[10px] text-muted-foreground">
+                    Height
+                  </Label>
                   <Input
                     value={selectedElement.properties.height || "auto"}
                     onChange={(e) => updateProperty("height", e.target.value)}
@@ -331,7 +441,7 @@ export default function BuilderProperties({
                   Spacing & Layout
                 </Label>
               </div>
-              
+
               <div className="space-y-1.5">
                 <Label className="text-[11px] font-medium">Padding</Label>
                 <Input
@@ -374,74 +484,99 @@ export default function BuilderProperties({
               {selectedElement.properties.display === "flex" && (
                 <div className="space-y-4 pl-3 border-l-2 border-primary/20 bg-primary/5 p-3 rounded-r-xl">
                   <div className="space-y-1.5">
-                    <span className="text-[10px] text-muted-foreground font-bold uppercase tracking-tight">Direction</span>
+                    <span className="text-[10px] text-muted-foreground font-bold uppercase tracking-tight">
+                      Direction
+                    </span>
                     <Select
                       value={selectedElement.properties.flexDirection || "row"}
-                      onValueChange={(v: any) => updateProperty("flexDirection", v)}
+                      onValueChange={(v: any) =>
+                        updateProperty("flexDirection", v)
+                      }
                     >
                       <SelectTrigger className="h-7 text-xs border-none bg-background shadow-sm">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value="row">Horizontal (Row)</SelectItem>
-                      <SelectItem value="column">Vertical (Column)</SelectItem>
-                      <SelectItem value="row-reverse">Row Reverse</SelectItem>
-                      <SelectItem value="column-reverse">Column Reverse</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-                
-                <div className="space-y-1.5">
-                  <span className="text-[10px] text-muted-foreground font-bold uppercase tracking-tight">Alignment</span>
-                  <div className="grid grid-cols-2 gap-2">
-                     <Select
-                      value={selectedElement.properties.justifyContent || "flex-start"}
-                      onValueChange={(v) => updateProperty("justifyContent", v)}
-                    >
-                      <SelectTrigger className="h-7 text-[10px] border-none bg-background shadow-sm" title="Justify Content">
-                        <SelectValue placeholder="Justify" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="flex-start">Start</SelectItem>
-                        <SelectItem value="center">Center</SelectItem>
-                        <SelectItem value="flex-end">End</SelectItem>
-                        <SelectItem value="space-between">Between</SelectItem>
-                        <SelectItem value="space-around">Around</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <Select
-                      value={selectedElement.properties.alignItems || "stretch"}
-                      onValueChange={(v) => updateProperty("alignItems", v)}
-                    >
-                      <SelectTrigger className="h-7 text-[10px] border-none bg-background shadow-sm" title="Align Items">
-                        <SelectValue placeholder="Align" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="flex-start">Start</SelectItem>
-                        <SelectItem value="center">Center</SelectItem>
-                        <SelectItem value="flex-end">End</SelectItem>
-                        <SelectItem value="stretch">Stretch</SelectItem>
-                        <SelectItem value="baseline">Baseline</SelectItem>
+                        <SelectItem value="column">
+                          Vertical (Column)
+                        </SelectItem>
+                        <SelectItem value="row-reverse">Row Reverse</SelectItem>
+                        <SelectItem value="column-reverse">
+                          Column Reverse
+                        </SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
-                </div>
 
-                <div className="space-y-1.5">
-                  <span className="text-[10px] text-muted-foreground font-bold uppercase tracking-tight">Gap</span>
-                  <Input
-                    value={selectedElement.properties.gap || "0px"}
-                    onChange={(e) => updateProperty("gap", e.target.value)}
-                    className="h-7 text-xs border-none bg-background shadow-sm"
-                    placeholder="e.g. 12px"
-                  />
+                  <div className="space-y-1.5">
+                    <span className="text-[10px] text-muted-foreground font-bold uppercase tracking-tight">
+                      Alignment
+                    </span>
+                    <div className="grid grid-cols-2 gap-2">
+                      <Select
+                        value={
+                          selectedElement.properties.justifyContent ||
+                          "flex-start"
+                        }
+                        onValueChange={(v) =>
+                          updateProperty("justifyContent", v)
+                        }
+                      >
+                        <SelectTrigger
+                          className="h-7 text-[10px] border-none bg-background shadow-sm"
+                          title="Justify Content"
+                        >
+                          <SelectValue placeholder="Justify" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="flex-start">Start</SelectItem>
+                          <SelectItem value="center">Center</SelectItem>
+                          <SelectItem value="flex-end">End</SelectItem>
+                          <SelectItem value="space-between">Between</SelectItem>
+                          <SelectItem value="space-around">Around</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <Select
+                        value={
+                          selectedElement.properties.alignItems || "stretch"
+                        }
+                        onValueChange={(v) => updateProperty("alignItems", v)}
+                      >
+                        <SelectTrigger
+                          className="h-7 text-[10px] border-none bg-background shadow-sm"
+                          title="Align Items"
+                        >
+                          <SelectValue placeholder="Align" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="flex-start">Start</SelectItem>
+                          <SelectItem value="center">Center</SelectItem>
+                          <SelectItem value="flex-end">End</SelectItem>
+                          <SelectItem value="stretch">Stretch</SelectItem>
+                          <SelectItem value="baseline">Baseline</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <span className="text-[10px] text-muted-foreground font-bold uppercase tracking-tight">
+                      Gap
+                    </span>
+                    <Input
+                      value={selectedElement.properties.gap || "0px"}
+                      onChange={(e) => updateProperty("gap", e.target.value)}
+                      className="h-7 text-xs border-none bg-background shadow-sm"
+                      placeholder="e.g. 12px"
+                    />
+                  </div>
                 </div>
-              </div>
-            )}
-          </div>
-        </TabsContent>
-      </div>
-    </Tabs>
-  </div>
-);
+              )}
+            </div>
+          </TabsContent>
+        </div>
+      </Tabs>
+    </div>
+  );
 }

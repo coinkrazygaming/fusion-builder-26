@@ -1,24 +1,24 @@
 import { useState, useEffect } from "react";
-import { 
-  Plus, 
-  Search, 
-  LayoutGrid, 
-  List as ListIcon, 
-  MoreVertical, 
-  Trash2, 
+import {
+  Plus,
+  Search,
+  LayoutGrid,
+  List as ListIcon,
+  MoreVertical,
+  Trash2,
   ExternalLink,
   Clock,
-  Rocket
+  Rocket,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { 
-  Card, 
-  CardContent, 
-  CardDescription, 
-  CardFooter, 
-  CardHeader, 
-  CardTitle 
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
 } from "@/components/ui/card";
 import {
   DropdownMenu,
@@ -27,14 +27,14 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Badge } from "@/components/ui/badge";
-import { 
-  Dialog, 
-  DialogContent, 
-  DialogDescription, 
-  DialogFooter, 
-  DialogHeader, 
-  DialogTitle, 
-  DialogTrigger 
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -66,8 +66,8 @@ export default function Dashboard() {
 
   useEffect(() => {
     fetch("/api/projects")
-      .then(res => res.json())
-      .then(data => {
+      .then((res) => res.json())
+      .then((data) => {
         if (data && data.length > 0) {
           setProjects(data);
         } else {
@@ -87,7 +87,7 @@ export default function Dashboard() {
           }
         }
       })
-      .catch(err => console.error("Failed to fetch projects", err));
+      .catch((err) => console.error("Failed to fetch projects", err));
   }, []);
 
   const saveProjects = (updatedProjects: Project[]) => {
@@ -153,8 +153,16 @@ export default function Dashboard() {
             <span className="text-xl font-bold tracking-tight">Fusion</span>
           </div>
           <nav className="flex items-center gap-6">
-            <a href="/" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Home</a>
-            <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
+            <a
+              href="/"
+              className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
+            >
+              Home
+            </a>
+            <Dialog
+              open={isCreateDialogOpen}
+              onOpenChange={setIsCreateDialogOpen}
+            >
               <DialogTrigger asChild>
                 <Button size="sm" className="gap-2 shadow-lg shadow-primary/20">
                   <Plus className="h-4 w-4" />
@@ -171,25 +179,37 @@ export default function Dashboard() {
                 <div className="grid gap-4 py-4">
                   <div className="grid gap-2">
                     <Label htmlFor="name">Project Name</Label>
-                    <Input 
-                      id="name" 
-                      placeholder="e.g. My Awesome App" 
+                    <Input
+                      id="name"
+                      placeholder="e.g. My Awesome App"
                       value={newProject.name}
-                      onChange={(e) => setNewProject({...newProject, name: e.target.value})}
+                      onChange={(e) =>
+                        setNewProject({ ...newProject, name: e.target.value })
+                      }
                     />
                   </div>
                   <div className="grid gap-2">
                     <Label htmlFor="description">Description</Label>
-                    <Textarea 
-                      id="description" 
-                      placeholder="What are you building?" 
+                    <Textarea
+                      id="description"
+                      placeholder="What are you building?"
                       value={newProject.description}
-                      onChange={(e) => setNewProject({...newProject, description: e.target.value})}
+                      onChange={(e) =>
+                        setNewProject({
+                          ...newProject,
+                          description: e.target.value,
+                        })
+                      }
                     />
                   </div>
                 </div>
                 <DialogFooter>
-                  <Button variant="outline" onClick={() => setIsCreateDialogOpen(false)}>Cancel</Button>
+                  <Button
+                    variant="outline"
+                    onClick={() => setIsCreateDialogOpen(false)}
+                  >
+                    Cancel
+                  </Button>
                   <Button onClick={createProject}>Create Project</Button>
                 </DialogFooter>
               </DialogContent>
@@ -202,33 +222,37 @@ export default function Dashboard() {
         <div className="flex flex-col gap-8">
           {/* Hero section */}
           <div>
-            <h1 className="text-4xl font-extrabold tracking-tight lg:text-5xl mb-2">Projects</h1>
-            <p className="text-muted-foreground text-lg">Manage and build your AI-powered applications.</p>
+            <h1 className="text-4xl font-extrabold tracking-tight lg:text-5xl mb-2">
+              Projects
+            </h1>
+            <p className="text-muted-foreground text-lg">
+              Manage and build your AI-powered applications.
+            </p>
           </div>
 
           {/* Toolbar */}
           <div className="flex flex-col sm:flex-row gap-4 items-center justify-between bg-background p-4 rounded-xl border shadow-sm">
             <div className="relative w-full sm:max-w-md">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input 
-                placeholder="Search projects..." 
+              <Input
+                placeholder="Search projects..."
                 className="pl-10 bg-muted/50 border-none focus-visible:ring-primary/20"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
             </div>
             <div className="flex items-center bg-muted/50 p-1 rounded-lg">
-              <Button 
-                variant={viewMode === "grid" ? "background" : "ghost"} 
-                size="sm" 
+              <Button
+                variant={viewMode === "grid" ? "background" : "ghost"}
+                size="sm"
                 className={viewMode === "grid" ? "bg-background shadow-sm" : ""}
                 onClick={() => setViewMode("grid")}
               >
                 <LayoutGrid className="h-4 w-4 mr-2" />
                 Grid
               </Button>
-              <Button 
-                variant={viewMode === "list" ? "background" : "ghost"} 
+              <Button
+                variant={viewMode === "list" ? "background" : "ghost"}
                 size="sm"
                 className={viewMode === "list" ? "bg-background shadow-sm" : ""}
                 onClick={() => setViewMode("list")}
@@ -247,12 +271,16 @@ export default function Dashboard() {
               </div>
               <h3 className="text-2xl font-bold mb-2">No projects found</h3>
               <p className="text-muted-foreground max-w-sm mb-8">
-                {searchQuery 
-                  ? "We couldn't find any projects matching your search." 
+                {searchQuery
+                  ? "We couldn't find any projects matching your search."
                   : "Start by creating your first project and bring your ideas to life."}
               </p>
               {!searchQuery && (
-                <Button onClick={() => setIsCreateDialogOpen(true)} size="lg" className="rounded-full px-8">
+                <Button
+                  onClick={() => setIsCreateDialogOpen(true)}
+                  size="lg"
+                  className="rounded-full px-8"
+                >
                   Create First Project
                 </Button>
               )}
@@ -260,18 +288,32 @@ export default function Dashboard() {
           ) : viewMode === "grid" ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredProjects.map((project) => (
-                <Card key={project.id} className="group overflow-hidden border-none shadow-md hover:shadow-xl transition-all duration-300 bg-background/50 backdrop-blur-sm">
-                  <div className={`h-32 bg-gradient-to-br ${project.gradient} transition-transform group-hover:scale-105 duration-500`} />
+                <Card
+                  key={project.id}
+                  className="group overflow-hidden border-none shadow-md hover:shadow-xl transition-all duration-300 bg-background/50 backdrop-blur-sm"
+                >
+                  <div
+                    className={`h-32 bg-gradient-to-br ${project.gradient} transition-transform group-hover:scale-105 duration-500`}
+                  />
                   <CardHeader className="relative pb-0">
                     <div className="flex justify-between items-start">
                       <div className="space-y-1">
-                        <CardTitle className="text-xl group-hover:text-primary transition-colors">{project.name}</CardTitle>
+                        <CardTitle className="text-xl group-hover:text-primary transition-colors">
+                          {project.name}
+                        </CardTitle>
                         <CardDescription className="flex items-center gap-1.5 text-xs">
                           <Clock className="w-3 h-3" />
                           Updated {project.updated}
                         </CardDescription>
                       </div>
-                      <Badge variant={project.status === "published" ? "default" : "secondary"} className="capitalize">
+                      <Badge
+                        variant={
+                          project.status === "published"
+                            ? "default"
+                            : "secondary"
+                        }
+                        className="capitalize"
+                      >
                         {project.status}
                       </Badge>
                     </div>
@@ -287,7 +329,11 @@ export default function Dashboard() {
                     </Button>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
-                        <Button variant="outline" size="icon" className="rounded-lg">
+                        <Button
+                          variant="outline"
+                          size="icon"
+                          className="rounded-lg"
+                        >
                           <MoreVertical className="h-4 w-4" />
                         </Button>
                       </DropdownMenuTrigger>
@@ -296,7 +342,7 @@ export default function Dashboard() {
                           <ExternalLink className="h-4 w-4" />
                           View Live
                         </DropdownMenuItem>
-                        <DropdownMenuItem 
+                        <DropdownMenuItem
                           className="gap-2 text-destructive focus:text-destructive"
                           onClick={() => deleteProject(project.id)}
                         >
@@ -308,38 +354,61 @@ export default function Dashboard() {
                   </CardFooter>
                 </Card>
               ))}
-              <button 
+              <button
                 onClick={() => setIsCreateDialogOpen(true)}
                 className="group relative flex flex-col items-center justify-center p-12 rounded-3xl border-2 border-dashed border-muted hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 min-h-[300px]"
               >
                 <div className="w-12 h-12 rounded-full bg-muted group-hover:bg-primary/10 flex items-center justify-center mb-4 transition-colors">
                   <Plus className="w-6 h-6 text-muted-foreground group-hover:text-primary transition-colors" />
                 </div>
-                <h3 className="font-semibold text-muted-foreground group-hover:text-primary transition-colors">Create New Project</h3>
+                <h3 className="font-semibold text-muted-foreground group-hover:text-primary transition-colors">
+                  Create New Project
+                </h3>
               </button>
             </div>
           ) : (
             <div className="bg-background rounded-2xl border shadow-sm overflow-hidden">
               <div className="divide-y">
                 {filteredProjects.map((project) => (
-                  <div key={project.id} className="p-4 flex items-center justify-between hover:bg-muted/30 transition-colors group">
+                  <div
+                    key={project.id}
+                    className="p-4 flex items-center justify-between hover:bg-muted/30 transition-colors group"
+                  >
                     <div className="flex items-center gap-4">
-                      <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${project.gradient} shadow-inner flex-shrink-0`} />
+                      <div
+                        className={`w-12 h-12 rounded-xl bg-gradient-to-br ${project.gradient} shadow-inner flex-shrink-0`}
+                      />
                       <div>
-                        <h3 className="font-bold text-lg group-hover:text-primary transition-colors">{project.name}</h3>
-                        <p className="text-sm text-muted-foreground line-clamp-1">{project.description}</p>
+                        <h3 className="font-bold text-lg group-hover:text-primary transition-colors">
+                          {project.name}
+                        </h3>
+                        <p className="text-sm text-muted-foreground line-clamp-1">
+                          {project.description}
+                        </p>
                       </div>
                     </div>
                     <div className="flex items-center gap-4">
                       <div className="hidden md:flex flex-col items-end mr-4">
-                         <Badge variant={project.status === "published" ? "default" : "secondary"} className="mb-1">
+                        <Badge
+                          variant={
+                            project.status === "published"
+                              ? "default"
+                              : "secondary"
+                          }
+                          className="mb-1"
+                        >
                           {project.status}
                         </Badge>
                         <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">
                           Updated {project.updated}
                         </span>
                       </div>
-                      <Button asChild size="sm" variant="outline" className="rounded-lg">
+                      <Button
+                        asChild
+                        size="sm"
+                        variant="outline"
+                        className="rounded-lg"
+                      >
                         <a href="/builder">Edit</a>
                       </Button>
                       <DropdownMenu>
@@ -349,7 +418,10 @@ export default function Dashboard() {
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
-                          <DropdownMenuItem onClick={() => deleteProject(project.id)} className="text-destructive">
+                          <DropdownMenuItem
+                            onClick={() => deleteProject(project.id)}
+                            className="text-destructive"
+                          >
                             Delete
                           </DropdownMenuItem>
                         </DropdownMenuContent>

@@ -17,20 +17,20 @@ export const createProject: RequestHandler = (req, res) => {
 export const updateProject: RequestHandler = (req, res) => {
   const { id } = req.params;
   const updates: Partial<Project> = req.body;
-  projects = projects.map(p => p.id === id ? { ...p, ...updates } : p);
-  const updated = projects.find(p => p.id === id);
+  projects = projects.map((p) => (p.id === id ? { ...p, ...updates } : p));
+  const updated = projects.find((p) => p.id === id);
   res.json(updated);
 };
 
 export const deleteProject: RequestHandler = (req, res) => {
   const { id } = req.params;
-  projects = projects.filter(p => p.id !== id);
+  projects = projects.filter((p) => p.id !== id);
   res.sendStatus(204);
 };
 
 export const getProject: RequestHandler = (req, res) => {
   const { id } = req.params;
-  const project = projects.find(p => p.id === id);
+  const project = projects.find((p) => p.id === id);
   if (project) {
     res.json(project);
   } else {

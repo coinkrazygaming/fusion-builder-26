@@ -55,10 +55,12 @@ export default function BuilderCopilot({ onCommand }: BuilderCopilotProps) {
 
     // Simulate AI response
     setTimeout(() => {
-      let response = "I've processed your request. Is there anything else I can help with?";
+      let response =
+        "I've processed your request. Is there anything else I can help with?";
 
       if (command.includes("button")) {
-        response = "I've added a button to your design. You can customize its text and style in the Properties panel.";
+        response =
+          "I've added a button to your design. You can customize its text and style in the Properties panel.";
       } else if (command.includes("text") || command.includes("heading")) {
         response = "I've added a text element for you.";
       } else if (command.includes("color") || command.includes("background")) {
@@ -99,18 +101,22 @@ export default function BuilderCopilot({ onCommand }: BuilderCopilotProps) {
             key={message.id}
             className={cn(
               "flex flex-col gap-1.5 max-w-[85%]",
-              message.role === "user" ? "ml-auto items-end" : "items-start"
+              message.role === "user" ? "ml-auto items-end" : "items-start",
             )}
           >
             <div className="flex items-center gap-1.5 px-1">
               {message.role === "assistant" ? (
                 <>
                   <Bot className="w-3 h-3 text-primary" />
-                  <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Copilot</span>
+                  <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
+                    Copilot
+                  </span>
                 </>
               ) : (
                 <>
-                  <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">You</span>
+                  <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
+                    You
+                  </span>
                   <User className="w-3 h-3 text-muted-foreground" />
                 </>
               )}
@@ -120,7 +126,7 @@ export default function BuilderCopilot({ onCommand }: BuilderCopilotProps) {
                 "px-3 py-2.5 rounded-2xl text-sm shadow-sm leading-relaxed",
                 message.role === "user"
                   ? "bg-primary text-primary-foreground rounded-tr-none"
-                  : "bg-muted text-foreground rounded-tl-none border border-border/50"
+                  : "bg-muted text-foreground rounded-tl-none border border-border/50",
               )}
             >
               {message.content}
@@ -129,9 +135,11 @@ export default function BuilderCopilot({ onCommand }: BuilderCopilotProps) {
         ))}
         {isLoading && (
           <div className="flex flex-col items-start gap-1.5 max-w-[85%]">
-             <div className="flex items-center gap-1.5 px-1">
+            <div className="flex items-center gap-1.5 px-1">
               <Bot className="w-3 h-3 text-primary" />
-              <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Copilot</span>
+              <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
+                Copilot
+              </span>
             </div>
             <div className="bg-muted text-foreground px-4 py-3 rounded-2xl rounded-tl-none border border-border/50 flex items-center gap-3">
               <div className="flex gap-1">
