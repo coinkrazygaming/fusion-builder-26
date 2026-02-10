@@ -34,9 +34,15 @@ export default function BuilderSidebar({
   onSelect,
   onAddElement,
 }: BuilderSidebarProps) {
+  const [searchQuery, setSearchQuery] = useState("");
+
   const handleDragStart = (e: React.DragEvent, type: ElementType) => {
     e.dataTransfer.setData("componentType", type);
   };
+
+  const filteredComponents = COMPONENTS.filter(c =>
+    c.name.toLowerCase().includes(searchQuery.toLowerCase())
+  );
 
   const elementList = Object.values(elements);
 
@@ -58,11 +64,16 @@ export default function BuilderSidebar({
         >
           <div className="relative">
             <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
-            <Input placeholder="Search components..." className="pl-8 h-9" />
+            <Input
+              placeholder="Search components..."
+              className="pl-8 h-9"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
           </div>
 
           <div className="grid grid-cols-2 gap-2">
-            {COMPONENTS.map((component) => {
+            {filteredComponents.map((component) => {
               const Icon = component.icon;
               return (
                 <div
