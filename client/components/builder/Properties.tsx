@@ -381,10 +381,9 @@ export default function BuilderProperties({
                     >
                       <SelectTrigger className="h-7 text-xs border-none bg-background shadow-sm">
                         <SelectValue />
-                      </SelectValue>
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="row">Horizontal (Row)</SelectItem>
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="row">Horizontal (Row)</SelectItem>
                       <SelectItem value="column">Vertical (Column)</SelectItem>
                       <SelectItem value="row-reverse">Row Reverse</SelectItem>
                       <SelectItem value="column-reverse">Column Reverse</SelectItem>
